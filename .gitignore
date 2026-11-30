@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Generated data and model outputs
+mie1075_dataset/
+mie1075_results/
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
