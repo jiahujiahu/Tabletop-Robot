@@ -17,3 +17,10 @@ weights/
 *.pt
 *.pth
 *.onnx
+
+# Local demo and reproduction output
+outputs/
+*_demo.gif
+mie1075_demo.gif
+debug_results.csv
+reproduced_results.csv

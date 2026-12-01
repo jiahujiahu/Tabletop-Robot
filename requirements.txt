@@ -1,3 +1,5 @@
+# General dependencies; not a cross-platform lockfile.
+# See README.md for platform-specific setup and the known macOS inference crash.
 numpy
 Pillow
 pybullet
