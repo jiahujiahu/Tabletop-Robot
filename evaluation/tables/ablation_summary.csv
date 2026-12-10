@@ -1,0 +1,7 @@
+object,variant,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only,mean_clearance_mm,clearance_n
+bottle,top0_adaptive0,3,2,66.666667,2.1677311,1.1708202,7.7884195,2
+bottle,top0_adaptive1,3,2,66.666667,2.1677311,1.1833422,12.005565,2
+box,top0_adaptive0,3,0,0,1.9768026,,,0
+box,top0_adaptive1,3,0,0,1.9768026,,,0
+box,top1_adaptive0,3,2,66.666667,0.1150054,0.10636016,15.151309,2
+box,top1_adaptive1,3,2,66.666667,0.1150054,0.17110563,11.992997,2

@@ -1,0 +1,4 @@
+object,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only
+cup,40,34,85,2.00025,0.55294118
+bottle,40,40,100,2.17325,1.668
+box,40,38,95,0.14875,0.78421053

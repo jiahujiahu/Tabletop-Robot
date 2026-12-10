@@ -1,0 +1,29 @@
+{
+  "train_n": 60,
+  "test_n": 30,
+  "train_seeds": [
+    1076,
+    1077
+  ],
+  "test_seeds": [
+    1078
+  ],
+  "test_positive": 29,
+  "test_negative": 1,
+  "accuracy": 0.6666666666666666,
+  "majority_accuracy": 0.9666666666666667,
+  "balanced_accuracy": 0.3448275862068966,
+  "roc_auc": 0.5517241379310345,
+  "brier_score": 0.21003674937698713,
+  "confusion_matrix": [
+    [
+      0,
+      1
+    ],
+    [
+      9,
+      20
+    ]
+  ],
+  "note": "Conditional lift-success classifier, not integrated into robot control; probability may be uncalibrated."
+}

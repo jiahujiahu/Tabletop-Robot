@@ -1,0 +1,99 @@
+{
+  "source_archives": [
+    {
+      "filename": "20261210_005950_384706.zip",
+      "sha256": "ac7cdd30ea3a202a4f0cb576ff85f2f8244b6f52876702ff2b6c73144a44fbd8"
+    },
+    {
+      "filename": "20261210_030921_833500.zip",
+      "sha256": "dc5a6b6a64f696ea85e7974ac731d6aafc0e2339e13bbd7926e094451ac1369e"
+    }
+  ],
+  "original_csv_git_blob": "8cd784bc0faac74a433225ec8854649fa4a2440f",
+  "base_readme_git_blob": "ae75d0cd6d7b1f56304a15572b4fed2057ea6195",
+  "files": [
+    {
+      "source": "robustness_1076.csv",
+      "output": "robustness/seed_1076.csv",
+      "sha256": "5eda405860003c502d2a0bcaf494bacce8de29c826caefdcfdf3cbcd456b112b",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "robustness_1077.csv",
+      "output": "robustness/seed_1077.csv",
+      "sha256": "6d6de121f13ae04f815ab0a6d32f3a4af02c19b164c128ea85ac4d4e010135c6",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "robustness_1078.csv",
+      "output": "robustness/seed_1078.csv",
+      "sha256": "dce7173c31adc2d54f2986403bb739136b4c4f15574dce358b0050707b8f6fc6",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "smoke.csv",
+      "output": "validation/smoke.csv",
+      "sha256": "cea2b5013f4a797f9dce91a24ad555a48dcd3e4461fae16de786987580dad303",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "ablation.csv",
+      "output": "ablation/trials.csv",
+      "sha256": "f3b16fd3a327a6c8681d0b6691bd81483cddd64d8734a66d5609b93a0918dd31",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "push.csv",
+      "output": "pushing/trials.csv",
+      "sha256": "95b1f6605e796e004ab06bdf3c94d73ea09b7a958439f8628d602b2de28187ce",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "rrt.csv",
+      "output": "rrt/trials.csv",
+      "sha256": "5fa409330aa7734f01e768d9d0af1d3811494332d079a97ae8c5fd124f592106",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "side.csv",
+      "output": "side_grasp/pilot.csv",
+      "sha256": "358c5c57a2bfc618a6519169d53c904490137f8987d6aab72460aa20fd1479e8",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "learning_trials.csv",
+      "output": "side_grasp/paired_trials.csv",
+      "sha256": "c9d633d34c7c874fb18d32c9d346556607624928c049ed80e56eecb6b4a64d7f",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "learned/metrics.json",
+      "output": "grasp_learning/metrics.json",
+      "sha256": "ef2338fb0f06e4971e4e9e636c108b1a551e55d238395ecf5e5ecfdad7fbc92d",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "learned/heldout_predictions.csv",
+      "output": "grasp_learning/heldout_predictions.csv",
+      "sha256": "41c8b70594ce0ff7001cef87904fcd983d0a74083ca1a3c6d1e8b8042c70b807",
+      "identical_in_earlier_archive": false
+    },
+    {
+      "source": "run_metadata.json",
+      "output": "provenance/run_metadata.json",
+      "sha256": "6e606a7117cc89c9f57f06f0fc906ac55c0637bf3095e7154b067776425bfec0",
+      "identical_in_earlier_archive": true
+    },
+    {
+      "source": "push_images/box_1_push_0.25.png",
+      "output": "examples/box_1_push_0.25.png",
+      "sha256": "15d8f9e18adf481cc342c10235fc6ba712decd8c857927e42b2726f4f07a6208"
+    },
+    {
+      "source": "rrt_images/1076_box_1_rrt.png",
+      "output": "examples/1076_box_1_rrt.png",
+      "sha256": "d2aa1f417073c8f8e2f0f28136e67a0add8e67e682cd91d1f7c99a760e2e4e6c"
+    }
+  ],
+  "excluded": "Earlier duplicate raw CSVs and metadata; old derived analysis; pickled model; redundant scene images. Pilot runs are retained separately; repeated scenes excluded from main totals."
+}

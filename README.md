@@ -17,7 +17,7 @@ flowchart LR
     C -. separate experiment .-> H[Top/side pre-grasp IK and RRT]
 ```
 
-The RRT experiment is independent of the evaluated pick-and-place pipeline. No learned grasp-quality or motion-planning model was trained.
+The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT experiment is separate. Additional experimental prototypes now demonstrate executed RRT approach/carry and straight-line box pushing. An exploratory lift-success classifier was trained but is not deployed. See [extended evaluation](evaluation/README.md) for measured outcomes and limitations.
 
 ## Repository guide
 
@@ -31,6 +31,9 @@ The RRT experiment is independent of the evaluated pick-and-place pipeline. No l
 | `mie1075_live_demo.py` | Interactive desktop GUI and headless GIF rendering |
 | `mie1075_grasp_planning.py` | Separate top/side pre-grasp reachability and RRT experiment |
 | `demos/` | Three recorded, successful Colab simulation GIFs |
+| `MIE1075_Extended_Evaluation.ipynb` | Experimental extension runner |
+| `EXTENSIONS.md` | Extension methods and commands |
+| `evaluation/` | Recorded additional experiments, reproducible tables, figures and analysis |
 | `mie1075_final_results.csv` | Original 30-trial results; do not overwrite |
 | `mie1075_results/detect/weights/best.pt` | Trained detector checkpoint |
 | `requirements.txt` | General Python dependencies |
@@ -127,6 +130,33 @@ The recorded experiment contains 10 scenes per object with varied object positio
 
 Values are calculated from the repository's original CSV. The cup failure occurred during lifting. The detector results reported in the final report on 27 synthetic test images are precision 0.993, recall 1.000, mAP50 0.995 and mAP50–95 0.915. These results describe the tested simulation, not real-world reliability or guaranteed reproduction on every machine.
 
+## Extended experimental results
+
+The original 30-trial results are preserved above. The same original batch pipeline was evaluated on 90 additional scenes under seeds 1076, 1077 and 1078. Combined, **112 of 120 trials succeeded (93.3%)**, with a mean final horizontal error of 1.030 cm among successful trials. This extends evaluation within the original simulation distribution.
+
+| Object | Combined successes | Success rate | Mean final XY error (successful trials) |
+| --- | ---: | ---: | ---: |
+| Cup | 34/40 | 85% | 0.553 cm |
+| Bottle | 40/40 | 100% | 1.668 cm |
+| Box | 38/40 | 95% | 0.784 cm |
+| Overall | 112/120 | 93.3% | 1.030 cm |
+
+![Combined success by object](evaluation/figures/robustness_by_object.png)
+
+| Separate experiment | Recorded outcome |
+| --- | --- |
+| Box localization ablation | 1.977 to 0.115 cm mean localization error (94.2% reduction; three matched scenes) |
+| Adaptive release ablation | Mean clearance nearer the 12 mm target; unchanged success counts |
+| Upright box orientation | Mean symmetry-aware yaw error 1.35 degrees (three scenes) |
+| Box pushing | 3/3 successful; mean final XY error 0.719 cm |
+| RRT approach/carry execution | 3/3 successful; matched IK control also 3/3 |
+| Top vs. side grasp | 83/90 vs. 0/90; all side failures at IK approach |
+| Conditional lift-success classifier | 66.7% held-out accuracy vs. 96.7% majority baseline; not deployed |
+
+![Paired localization ablation](evaluation/figures/ablation_localization.png)
+
+The variant, smoke and pushing runs are **not** added to the 120-trial main evaluation. The extended results are preliminary: the pushing and RRT tests have three cases each, the ablation has six independent scenes, and the side-grasp and learning results expose important limitations. See the [full experimental report, data and figures](evaluation/README.md), [runtime metadata](evaluation/provenance/run_metadata.json) and [analysis script](evaluation/reproduce_analysis.py).
+
 ## Separate pre-grasp planning experiment
 
 ```bash
@@ -172,9 +202,10 @@ python -X faulthandler -u mie1075_live_demo.py --object box --gif outputs/box_de
 
 - Known rigid object geometry and one object per simulated scene; no physical robot, clutter or real camera noise validation.
 - The box uses top-face depth points when suitable; placement uses simulator object position to calculate the held-object height offset.
-- The evaluated workflow uses a top grasp and joint interpolation, not integrated full collision-aware RRT motion execution. Pushing is not implemented.
-- Further independent seeds, ablation studies and error analysis would strengthen the evaluation; these are proposed work, not existing results.
+- The original batch workflow uses top grasp and joint interpolation. The extension has demonstrated RRT approach/carry execution and straight-line box pushing in three simple cases each, not fully collision-free manipulation.
+- The extended evaluation adds 90 trials and a small paired ablation; lifting stability remains the main observed failure mode. Side grasp failed at IK approach in all 90 full-set cases, and the exploratory lift predictor underperformed the majority baseline.
+- Multi-object and unknown-object test results are not available in the recorded archives. Automatic grasp-or-push selection, push-to-grasp feedback, unrestricted 6D pose estimation and physical robot validation remain future work.
 
 ## Collaboration
 
-Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. The cleanup introduces documentation, a reproduction notebook and recorded demo GIFs; existing algorithm code, checkpoint and original batch results are unchanged.
+Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. The results update adds recorded experiment data, analysis and figures; existing algorithm code, checkpoint and original batch results are unchanged.

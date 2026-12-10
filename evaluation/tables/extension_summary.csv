@@ -1,0 +1,7 @@
+experiment,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only
+smoke (separate),3,3,100,1.4577564,0.57803126
+pushing,3,3,100,,0.71913331
+rrt_ik,3,3,100,1.4577564,0.45113214
+rrt_rrt,3,3,100,1.4577564,0.84574796
+grasp_side,90,0,0,1.4442142,
+grasp_top,90,83,92.222222,1.4442142,1.0548748

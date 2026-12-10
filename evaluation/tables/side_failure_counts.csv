@@ -1,0 +1,7 @@
+variant,object,stage,count
+side,bottle,approach,30
+side,box,approach,30
+side,cup,approach,30
+top,box,grasp,1
+top,box,lift,1
+top,cup,lift,5

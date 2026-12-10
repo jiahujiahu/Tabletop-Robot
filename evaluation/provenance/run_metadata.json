@@ -1,0 +1,13 @@
+{
+  "git_sha": "645f6aadf63bf07b5e2a291c760b75e2e08fedb0",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "packages": {
+    "pybullet": "3.2.7",
+    "ultralytics": "8.4.224",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "opencv-python": "5.1.0.95",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  }
+}

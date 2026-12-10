@@ -1,0 +1,4 @@
+cohort,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only
+original,30,29,96.666667,1.4303333,0.95655172
+additional,90,83,92.222222,1.4442222,1.0551807
+combined,120,112,93.333333,1.44075,1.0296429

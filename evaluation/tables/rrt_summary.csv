@@ -1,0 +1,7 @@
+variant,object,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only
+ik,cup,1,1,100,2.1117182,0.3864381
+rrt,cup,1,1,100,2.1117182,0.61546424
+ik,bottle,1,1,100,2.1512893,0.77157976
+rrt,bottle,1,1,100,2.1512893,1.7464813
+ik,box,1,1,100,0.1102617,0.19537857
+rrt,box,1,1,100,0.1102617,0.17529837

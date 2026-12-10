@@ -1,0 +1,6 @@
+object,baseline,alternative,scenes,both_success,baseline_only,alternative_only,both_fail
+box,top0_adaptive0,top1_adaptive0,3,0,0,2,1
+box,top0_adaptive1,top1_adaptive1,3,0,0,2,1
+box,top1_adaptive0,top1_adaptive1,3,2,0,0,1
+box,top0_adaptive0,top0_adaptive1,3,0,0,0,3
+bottle,top0_adaptive0,top0_adaptive1,3,2,0,0,1

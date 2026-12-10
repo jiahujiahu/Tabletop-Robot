@@ -1,0 +1,4 @@
+object,stage,error,count
+box,grasp,Both fingers did not contact the object,1
+box,lift,Object slipped during lifting,1
+cup,lift,Object slipped during lifting,6

@@ -1,0 +1,9 @@
+seed,object,trial,camera_seed,stage,error,confidence,localization_xy_error_m,grasp_contacts
+2026,cup,10,1878240859,lift,Object slipped during lifting,0.953,0.0247,2
+1076,cup,2,1097590802,lift,Object slipped during lifting,0.9101,0.0252,2
+1077,cup,2,1521882819,lift,Object slipped during lifting,0.9211,0.0257,2
+1077,cup,7,235736880,lift,Object slipped during lifting,0.8585,0.0273,2
+1077,cup,10,1704856598,lift,Object slipped during lifting,0.9252,0.028,2
+1077,box,4,1979890017,grasp,Both fingers did not contact the object,0.9649,0.0016,0
+1077,box,8,1349366489,lift,Object slipped during lifting,0.9728,0.0014,2
+1078,cup,7,305758848,lift,Object slipped during lifting,0.9282,0.0248,2

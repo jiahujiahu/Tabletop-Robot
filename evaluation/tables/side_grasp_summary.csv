@@ -1,0 +1,7 @@
+variant,object,trials,successes,success_rate_pct,mean_localization_cm,mean_final_xy_cm_success_only
+top,cup,30,25,83.333333,1.9993221,0.54917194
+side,cup,30,0,0,1.9993221,
+top,bottle,30,30,100,2.1764265,1.6480293
+side,bottle,30,0,0,2.1764265,
+top,box,30,28,93.333333,0.15689422,0.87087243
+side,box,30,0,0,0.15689422,
