@@ -1,0 +1,16 @@
+experiment,variant,object,records,successes,target_correct,mean_iou,distractor_contacts
+multi,single,cup,1,1,1,0.9614421129226683,0
+multi,multi,cup,1,1,1,0.9590967297554016,0
+multi,single,bottle,1,0,1,0.8954171538352966,0
+multi,multi,bottle,1,0,1,0.8966476321220398,0
+multi,single,box,1,1,1,0.960165798664093,0
+multi,multi,box,1,1,1,0.9587241411209106,0
+side,top_control,cup,1,1,1,0.9614421129226683,0
+side,side_fixed,cup,1,0,1,0.9614421129226683,0
+side,top_control,bottle,1,0,1,0.8954171538352966,0
+side,side_fixed,bottle,1,0,1,0.8954171538352966,0
+side,top_control,box,1,1,1,0.960165798664093,0
+side,side_fixed,box,1,1,1,0.960165798664093,0
+adaptive,adaptive_clear,box,3,3,3,0.9399299025535583,0
+adaptive,blocked_direct_only,box,3,0,3,0.8939286271731058,0
+adaptive,adaptive_blocked,box,3,0,3,0.8939286271731058,3

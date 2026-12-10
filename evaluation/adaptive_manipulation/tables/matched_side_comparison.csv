@@ -1,0 +1,4 @@
+seed,trial,object,camera_seed,stage_legacy,error_legacy,legacy_approach_pass,success_legacy,stage_revised,error_revised,revised_approach_pass,grasp_contacts_revised,success_revised,final_xy_error_m_revised
+1076,1,cup,1169620735,approach,IK target not reached (error 0.168 m),False,False,grasp,Both fingers did not contact object,True,0.0,False,
+1076,1,bottle,1756149650,approach,IK target not reached (error 0.231 m),False,False,grasp,Both fingers did not contact object,True,0.0,False,
+1076,1,box,616611721,approach,IK target not reached (error 0.182 m),False,False,complete,,True,2.0,True,0.0042369041356712

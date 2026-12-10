@@ -159,4 +159,8 @@ python -m pip install pandas numpy 'matplotlib>=3.9'
 python evaluation/reproduce_analysis.py
 ```
 
-The script reads the preserved raw CSVs and original root CSV, and rewrites only generated tables and figures. To reproduce physical trials separately, use `MIE1075_Extended_Evaluation.ipynb` with the recorded source commit and fresh output paths. This results package does not change the algorithms, retrain a detector, rerun physics or establish results for the unrecorded multi-object and unknown-object tests. Automatic grasp-or-push selection and push-to-grasp feedback remain future work. No real hardware was tested.
+The script reads the preserved raw CSVs and original root CSV, and rewrites only generated tables and figures. To reproduce physical trials separately, use `MIE1075_Extended_Evaluation.ipynb` with the recorded source commit and fresh output paths. This earlier results package does not change the algorithms, retrain a detector or rerun physics. A later [adaptive manipulation evaluation](adaptive_manipulation/README.md) records preliminary multi-object, revised side-grasp and rule-based grasp-or-push results. Its restricted push-to-grasp tests did not complete. Unknown-object results and real hardware tests remain unavailable.
+
+## 8. Later adaptive manipulation follow-up
+
+The [December 9 adaptive evaluation](adaptive_manipulation/README.md) adds 21 condition records (18 distinct stored payloads), including matched single/multi-object controls, three revised side-grasp tests and nine adaptive-policy condition records. Multi-object fetching completed 2/3, revised side grasp completed 1/3 (approach 3/3), and clear adaptive grasp completed 3/3. All three blocked adaptive push attempts aborted on distractor contact. These results are separate from the 120-trial main evaluation and do not overwrite the legacy side-grasp records. See the linked report for failure analysis, figures, raw-data mapping and reproduction.

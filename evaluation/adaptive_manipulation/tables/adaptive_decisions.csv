@@ -1,0 +1,10 @@
+variant,seed,trial,object,decision,decision_trace,clearance_before_m,push_contact,push_success,redetected,distractor_contact,success,stage,error
+adaptive_clear,1076,1,box,grasp,grasp,0.1083876100315545,False,False,False,False,True,complete,
+blocked_direct_only,1076,1,box,push,push,0.0085602137518517,False,False,False,False,False,plan,Direct-only control rejected by feasibility guard
+adaptive_blocked,1076,1,box,push,push,0.0085602137518517,True,False,False,True,False,push,Distractor contact detected
+adaptive_clear,1076,2,box,grasp,grasp,0.1082759789356594,False,False,False,False,True,complete,
+blocked_direct_only,1076,2,box,push,push,0.0102770907540622,False,False,False,False,False,plan,Direct-only control rejected by feasibility guard
+adaptive_blocked,1076,2,box,push,push,0.0102770907540622,True,False,False,True,False,push,Distractor contact detected
+adaptive_clear,1076,3,box,grasp,grasp,0.1059290086269107,False,False,False,False,True,complete,
+blocked_direct_only,1076,3,box,push,push,0.0077721377093658,False,False,False,False,False,plan,Direct-only control rejected by feasibility guard
+adaptive_blocked,1076,3,box,push,push,0.0077721377093658,True,False,False,True,False,push,Distractor contact detected

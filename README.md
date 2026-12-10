@@ -17,7 +17,7 @@ flowchart LR
     C -. separate experiment .-> H[Top/side pre-grasp IK and RRT]
 ```
 
-The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT experiment is separate. Additional experimental prototypes now demonstrate executed RRT approach/carry and straight-line box pushing. An exploratory lift-success classifier was trained but is not deployed. See [extended evaluation](evaluation/README.md) for measured outcomes and limitations.
+The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT experiment is separate. Additional experimental prototypes now demonstrate executed RRT approach/carry and straight-line box pushing. An exploratory lift-success classifier was trained but is not deployed. A later adaptive manipulation prototype also demonstrates multi-object target selection, revised side grasp and geometric grasp-or-push selection. The blocked push-to-grasp cases did not complete. See [extended evaluation](evaluation/README.md) and [adaptive evaluation](evaluation/adaptive_manipulation/README.md) for measured outcomes and limitations.
 
 ## Repository guide
 
@@ -34,6 +34,10 @@ The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT e
 | `MIE1075_Extended_Evaluation.ipynb` | Experimental extension runner |
 | `EXTENSIONS.md` | Extension methods and commands |
 | `evaluation/` | Recorded additional experiments, reproducible tables, figures and analysis |
+| `mie1075_adaptive_manipulation.py` | Multi-object, revised side grasp and adaptive manipulation experiments |
+| `MIE1075_Adaptive_Manipulation.ipynb` | Adaptive manipulation Colab runner |
+| `ADAPTIVE_MANIPULATION.md` | Adaptive experiment methods and commands |
+| `evaluation/adaptive_manipulation/` | Recorded adaptive follow-up, deduplicated data, matched comparisons and figures |
 | `mie1075_final_results.csv` | Original 30-trial results; do not overwrite |
 | `mie1075_results/detect/weights/best.pt` | Trained detector checkpoint |
 | `requirements.txt` | General Python dependencies |
@@ -157,6 +161,35 @@ The original 30-trial results are preserved above. The same original batch pipel
 
 The variant, smoke and pushing runs are **not** added to the 120-trial main evaluation. The extended results are preliminary: the pushing and RRT tests have three cases each, the ablation has six independent scenes, and the side-grasp and learning results expose important limitations. See the [full experimental report, data and figures](evaluation/README.md), [runtime metadata](evaluation/provenance/run_metadata.json) and [analysis script](evaluation/reproduce_analysis.py).
 
+## Adaptive manipulation follow-up (December 9, 2026)
+
+The follow-up evaluates matched single/multi-object conditions, revised side grasp and a geometric grasp-or-push policy. It does **not** change or increase the 120-trial main evaluation. The archive contains 21 condition records with 18 distinct outcome payloads; the shared single-object/top-control records are stored once with their original condition mappings.
+
+| Test | Recorded result |
+| --- | --- |
+| Multi-object target selection | 3/3 correct targets; three detections per scene |
+| Multi-object fetching | 2/3 completed; single-object control also 2/3; no recorded distractor contact in multi-object cases |
+| Side-grasp approach, matched scenes | Legacy 0/3 vs. revised 3/3 |
+| Side-grasp full task, matched scenes | Legacy 0/3 vs. revised 1/3; box placement error 0.424 cm |
+| Adaptive clear | 3/3 successful direct grasps |
+| Blocked direct-only | 3/3 rejected by feasibility guard (no physical grasp) |
+| Adaptive blocked | 3/3 selected push; 0/3 completed; all aborted on distractor contact before re-detection |
+
+![Matched side-grasp revision](evaluation/adaptive_manipulation/figures/side_grasp_before_after.png)
+
+![Multi-object comparison](evaluation/adaptive_manipulation/figures/multi_object_comparison.png)
+
+![Adaptive policy outcomes](evaluation/adaptive_manipulation/figures/adaptive_policy_outcomes.png)
+
+The revised side-grasp approach passed all three tested scenes, but cup and bottle failed finger contact verification. The bottle also failed the new top-grasp feasibility check in both single- and multi-object scenes. The adaptive policy selected both actions, but the restricted push-to-grasp loop is not validated. The old 0/90 side-grasp result is retained; the before/after figure uses only the three matched scenes and is not a single-variable ablation. Results are preliminary. See the [full adaptive evaluation](evaluation/adaptive_manipulation/README.md), [summary CSV](evaluation/adaptive_manipulation/tables/experiment_summary.csv), and [runtime metadata](evaluation/adaptive_manipulation/provenance/run_metadata.json).
+
+To regenerate the recorded adaptive analysis (no physics rerun):
+
+```bash
+python -m pip install pandas numpy matplotlib
+python evaluation/adaptive_manipulation/reproduce_analysis.py
+```
+
 ## Separate pre-grasp planning experiment
 
 ```bash
@@ -200,12 +233,12 @@ python -X faulthandler -u mie1075_live_demo.py --object box --gif outputs/box_de
 
 ## Limitations and next steps
 
-- Known rigid object geometry and one object per simulated scene; no physical robot, clutter or real camera noise validation.
+- Known rigid object geometry; the original evaluation uses one object per scene, and the adaptive follow-up tests only small static-distractor scenes. No physical robot or real camera noise validation.
 - The box uses top-face depth points when suitable; placement uses simulator object position to calculate the held-object height offset.
 - The original batch workflow uses top grasp and joint interpolation. The extension has demonstrated RRT approach/carry execution and straight-line box pushing in three simple cases each, not fully collision-free manipulation.
-- The extended evaluation adds 90 trials and a small paired ablation; lifting stability remains the main observed failure mode. Side grasp failed at IK approach in all 90 full-set cases, and the exploratory lift predictor underperformed the majority baseline.
-- Multi-object and unknown-object test results are not available in the recorded archives. Automatic grasp-or-push selection, push-to-grasp feedback, unrestricted 6D pose estimation and physical robot validation remain future work.
+- The extended evaluation adds 90 trials and a small paired ablation; lifting stability remains the main observed failure mode in the original pipeline. The legacy side grasp failed at IK approach in all 90 full-set cases. The revised version reached grasp in three matched cases, completed one, and failed contact verification in two. The exploratory lift predictor underperformed the majority baseline.
+- Multi-object fetching and rule-based grasp-or-push selection are demonstrated in limited controlled cases. Blocked pushes aborted on distractor contact; successful push-to-grasp feedback, generalized clutter handling, unknown-object evaluation, unrestricted 6D pose estimation and hardware validation remain unverified.
 
 ## Collaboration
 
-Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. The results update adds recorded experiment data, analysis and figures; existing algorithm code, checkpoint and original batch results are unchanged.
+Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. The results updates add recorded experiment data, analysis and figures; existing algorithm code, checkpoint and original batch results are unchanged.

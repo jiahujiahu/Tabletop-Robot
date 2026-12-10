@@ -1,0 +1,12 @@
+experiment,variant,seed,trial,object,stage,error,decision,grasp_contacts,distractor_contact,push_contact,redetected
+multi,single,1076,1,bottle,plan,No feasible grasp candidate,stop,,False,False,False
+multi,multi,1076,1,bottle,plan,No feasible grasp candidate,stop,,False,False,False
+side,side_fixed,1076,1,cup,grasp,Both fingers did not contact object,grasp,0.0,False,False,False
+side,top_control,1076,1,bottle,plan,No feasible grasp candidate,stop,,False,False,False
+side,side_fixed,1076,1,bottle,grasp,Both fingers did not contact object,grasp,0.0,False,False,False
+adaptive,blocked_direct_only,1076,1,box,plan,Direct-only control rejected by feasibility guard,push,,False,False,False
+adaptive,adaptive_blocked,1076,1,box,push,Distractor contact detected,push,,True,True,False
+adaptive,blocked_direct_only,1076,2,box,plan,Direct-only control rejected by feasibility guard,push,,False,False,False
+adaptive,adaptive_blocked,1076,2,box,push,Distractor contact detected,push,,True,True,False
+adaptive,blocked_direct_only,1076,3,box,plan,Direct-only control rejected by feasibility guard,push,,False,False,False
+adaptive,adaptive_blocked,1076,3,box,push,Distractor contact detected,push,,True,True,False

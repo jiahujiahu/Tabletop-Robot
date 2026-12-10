@@ -1,0 +1,7 @@
+experiment,variant,stage,error,count
+adaptive,adaptive_blocked,push,Distractor contact detected,3
+adaptive,blocked_direct_only,plan,Direct-only control rejected by feasibility guard,3
+multi,multi,plan,No feasible grasp candidate,1
+multi,single,plan,No feasible grasp candidate,1
+side,side_fixed,grasp,Both fingers did not contact object,2
+side,top_control,plan,No feasible grasp candidate,1
