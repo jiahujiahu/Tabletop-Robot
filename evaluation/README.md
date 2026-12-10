@@ -18,7 +18,10 @@ This directory preserves the measured results of the experimental extensions to 
 | Executed RRT approach/carry | 3/3; IK control 3/3 | Three paired scenes without clutter |
 | Top vs. side grasp | 83/90 vs. 0/90 | 90 matched scenes, 180 runs |
 | Conditional lift predictor | 66.7% accuracy vs. 96.7% majority baseline | 30 held-out examples; not deployed |
-| Multi-object / unknown-object tests | No recorded results in supplied archives | Pending |
+| Multi-object tests | V3 automatic 23/27 | Expanded controlled static-distractor scenes |
+| V3 automatic single-object grasp | 26/27 (96.3%) | 27 matched grasp groups |
+| V3 restricted push-to-grasp | 9/9 | Nine controlled box groups |
+| Unknown-object tests | No recorded results | Pending |
 
 ## 1. Main robustness evaluation
 
@@ -168,3 +171,7 @@ The [December 9 adaptive evaluation](adaptive_manipulation/README.md) adds 21 co
 ## 9. Adaptive manipulation V2 repair
 
 The [V2 evaluation](adaptive_manipulation_v2/README.md) preserves V1 and adds a matched 21-condition follow-up (18 distinct payloads). Restricted push-to-grasp improved from 0/3 to 3/3, and side-grasp full-task completion from 1/3 to 3/3. The mean successful final placement errors were 0.363 and 0.189 cm respectively. Multi-object fetching remains 2/3; bottle top-grasp planning is unresolved. No V2 cases are added to the original 120-trial evaluation. See the linked report for provenance, figures, failures and exact CSV reconstruction.
+
+## 10. Adaptive manipulation V3 expanded validation
+
+The [V3 evaluation](adaptive_manipulation_v3/README.md) records all 162 expanded and 18 smoke condition executions. Automatic single-object grasp succeeded in 26/27 versus fixed-top 18/27; automatic multi-object grasp succeeded in 23/27 versus fixed-top 17/27. Across 54 matched comparisons, 14 previously failed cases were recovered and no successful top case regressed. Restricted box push-to-grasp completed 9/9, with mean final error 0.350 cm and no recorded distractor or robot-table contact. The five automatic-grasp failures remain available, together with all intentionally rejected controls. See the linked report for scope, data, figures and reproduction. These variant executions share scenes and are **not** added to the historical 120-trial main denominator.

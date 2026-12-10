@@ -1,0 +1,22 @@
+{
+  "git_sha": "bffb4a164f2444e237b8329441180feee268e98c",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "packages": {
+    "pybullet": "3.2.7",
+    "ultralytics": "8.4.224",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "opencv-python": "5.1.0.95",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "dependency_blobs": {
+    "mie1075_batch_trials.py": "cb0ab4aebb45837ff90cf773dfec093d9cc26e09",
+    "mie1075_make_dataset.py": "83b9e26a3496eca9012ac238926ad610f74801e3",
+    "mie1075_extended_trials.py": "e6f247e0f27e876fc69d21ae4cfbfcffec81e508",
+    "mie1075_perception_push.py": "711ea8a8632ee7fb9bb81be3a990aa4676f62301"
+  },
+  "script_sha256": "0220a376b856dcf141a874df02750a4f258f1aab02e78922cd4478f74fcbeb4c",
+  "v2_sha256": "09b1b7cf7d346778d0886cba5fc00110f555fb9e748e7c5746530c963513c452",
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a"
+}

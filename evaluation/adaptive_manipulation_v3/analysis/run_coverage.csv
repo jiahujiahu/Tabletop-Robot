@@ -1,0 +1,9 @@
+file,expected_rows,observed_rows,valid_rows,status
+smoke_grasp_1076.csv,15,15,15,complete
+smoke_adaptive_1076.csv,3,3,3,complete
+expanded_grasp_1077.csv,45,45,45,complete
+expanded_adaptive_1077.csv,9,9,9,complete
+expanded_grasp_1078.csv,45,45,45,complete
+expanded_adaptive_1078.csv,9,9,9,complete
+expanded_grasp_1079.csv,45,45,45,complete
+expanded_adaptive_1079.csv,9,9,9,complete

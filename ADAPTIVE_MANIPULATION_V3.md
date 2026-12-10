@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-V3 uses the exact V2 source and detector recorded in the successful December 9, 2026 Colab run. The earlier V2 result is **not** evidence that V3 succeeds. V3 adds planning-time selection; it does not modify the detector, motion planner, finger-contact verification, collision monitor, push primitive, or placement tolerance. V3's controller follows V2's scene and execution workflow. The original 120 main trials, V1 and V2 results remain unchanged.
+V3 uses the exact V2 source and detector recorded in the successful December 9, 2026 Colab run. The earlier V2 result is not evidence that V3 succeeds; the later [recorded V3 evaluation](evaluation/adaptive_manipulation_v3/README.md) independently documents its measured outcomes. V3 adds planning-time selection; it does not modify the detector, motion planner, finger-contact verification, collision monitor, push primitive, or placement tolerance. V3's controller follows V2's scene and execution workflow. The original 120 main trials, V1 and V2 results remain unchanged.
 
 ## Policy
 
@@ -45,4 +45,4 @@ Use the notebook rather than manual commands if you want its manifest-based auto
 
 ## Authoring checks
 
-13 pure and mocked V3 tests passed locally, including top-first selection, side fallback, fixed controls, clearance rejection, no retry after execution failure, push/re-detect with one scene, and scene/variant counts. Python and notebook syntax checks passed. These tests are not physical simulation. PyBullet and Ultralytics are not installed in the authoring environment. No V3 simulation outcomes are supplied. Run Colab to measure Bottle recovery and expanded success rates before making report claims.
+13 pure and mocked V3 tests passed locally, including top-first selection, side fallback, fixed controls, clearance rejection, no retry after execution failure, push/re-detect with one scene, and scene/variant counts. Python and notebook syntax checks passed. These tests are not physical simulation. PyBullet and Ultralytics are not installed in the authoring environment. Subsequent Colab validation completed all 180 planned condition executions, including 162 expanded executions. See the [recorded results](evaluation/adaptive_manipulation_v3/README.md) for measured success rates, failure cases, and provenance. The authoring checks themselves did not run physics.

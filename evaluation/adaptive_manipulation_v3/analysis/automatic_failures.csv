@@ -1,0 +1,6 @@
+seed,trial,object,variant,stage,error,target_iou,distractor_contact
+1078,1,bottle,multi_auto,placement,No feasible IK branch for motion waypoint,0.472175657749176,False
+1078,2,bottle,multi_auto,placement,No feasible IK branch for motion waypoint,0.9478209614753724,False
+1079,2,bottle,single_auto,lift,Object slipped during lifting,0.8998278975486755,False
+1079,3,bottle,multi_auto,placement,No feasible IK branch for motion waypoint,0.9749860763549804,False
+1079,2,box,multi_auto,transport,Distractor contact detected,0.9701496958732604,True

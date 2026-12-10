@@ -1,0 +1,66 @@
+[
+  {
+    "cohort": "smoke",
+    "experiment": "grasp",
+    "seed": 1076,
+    "trials": 1,
+    "file": "smoke_grasp_1076.csv",
+    "expected_rows": 15
+  },
+  {
+    "cohort": "smoke",
+    "experiment": "adaptive",
+    "seed": 1076,
+    "trials": 1,
+    "file": "smoke_adaptive_1076.csv",
+    "expected_rows": 3
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "grasp",
+    "seed": 1077,
+    "trials": 3,
+    "file": "expanded_grasp_1077.csv",
+    "expected_rows": 45
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "adaptive",
+    "seed": 1077,
+    "trials": 3,
+    "file": "expanded_adaptive_1077.csv",
+    "expected_rows": 9
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "grasp",
+    "seed": 1078,
+    "trials": 3,
+    "file": "expanded_grasp_1078.csv",
+    "expected_rows": 45
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "adaptive",
+    "seed": 1078,
+    "trials": 3,
+    "file": "expanded_adaptive_1078.csv",
+    "expected_rows": 9
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "grasp",
+    "seed": 1079,
+    "trials": 3,
+    "file": "expanded_grasp_1079.csv",
+    "expected_rows": 45
+  },
+  {
+    "cohort": "expanded",
+    "experiment": "adaptive",
+    "seed": 1079,
+    "trials": 3,
+    "file": "expanded_adaptive_1079.csv",
+    "expected_rows": 9
+  }
+]

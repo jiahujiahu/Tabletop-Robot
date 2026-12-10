@@ -1,0 +1,5 @@
+cohort,comparison,pairs,top_success,auto_success,rescued,regressed
+expanded,multi_top vs multi_auto,27,17,23,6,0
+expanded,single_top vs single_auto,27,18,26,8,0
+smoke,multi_top vs multi_auto,3,2,3,1,0
+smoke,single_top vs single_auto,3,2,3,1,0

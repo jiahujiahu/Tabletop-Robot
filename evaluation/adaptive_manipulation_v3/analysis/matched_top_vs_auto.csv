@@ -1,0 +1,61 @@
+seed,trial,object,start_x,start_y,yaw_rad,camera_seed,success_top,stage_top,error_top,success_auto,stage_auto,error_auto,grasp_mode,fallback_used,cohort,comparison,rescued,regressed
+1077,1,cup,0.6061839428196113,-0.1089353379690555,-1.6875997252902322,1232663049,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,2,cup,0.6152371757141061,0.029342200541929,2.595964291246937,1521882819,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,3,cup,0.5260473120708302,0.0561040396923528,0.0005760713653777,606848653,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,1,bottle,0.582385548389512,0.0125195833910905,-1.3892809512739757,394992040,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1077,2,bottle,0.5344080957815386,-0.0201616633346654,0.4275588841886044,1790894999,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1077,3,bottle,0.5475667639796813,0.0267340730130985,-0.5757673514283623,590924746,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1077,1,box,0.5096437862259654,-0.0819494611073102,3.121968366300548,905115033,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,2,box,0.5485922778851868,0.0673031576155926,-0.576812242825393,1386692086,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,3,box,0.5648842519206541,-0.0735964152377226,0.1698290260448351,563867781,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,1,cup,0.6010330251558976,-0.0885870738760278,-2.41703932221368,1422217672,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,2,cup,0.5236196910212747,-0.0698934950830478,-0.3798782383500509,822373936,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,3,cup,0.4459482736877771,0.0394724783444458,2.313146626153891,1507856252,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,1,bottle,0.5609350709756231,0.0673477055227097,-0.302363213808698,766151441,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1078,2,bottle,0.5482380833983083,-0.0681332443030408,2.9569773364341314,1624081261,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1078,3,bottle,0.4511200443572348,-0.0277305027131099,-0.1123854383268403,831679178,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1078,1,box,0.4749367908160374,0.0619062019610015,2.480865356994764,1777654845,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,2,box,0.5448722526457189,0.0755730935126971,1.1566603883175055,543491641,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1078,3,box,0.4904560205269829,-0.0097059621085327,-1.8195232286471577,1692313021,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,1,cup,0.6095103705950083,0.0665159328756567,2.924685061314148,547621561,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,2,cup,0.5398198999472817,-0.0095294608429587,-0.2551081089167741,678458536,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,3,cup,0.539549337296949,0.0578337803556358,1.4799397630093347,22124483,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,1,bottle,0.5091978322721956,-0.0946740549460398,-0.3842534013978911,442253290,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1079,2,bottle,0.6062969855226501,-0.0311362715989921,-2.9734535866090823,119220296,False,plan,No feasible grasp candidate,False,lift,Object slipped during lifting,side,True,expanded,single_top vs single_auto,False,False
+1079,3,bottle,0.4441878293907763,-0.0114290233353232,-2.9317463767331726,51204854,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,single_top vs single_auto,True,False
+1079,1,box,0.5645910363121638,0.0439280758545262,2.719602977783853,1939528919,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,2,box,0.4400415032203237,-0.0982441980248661,2.8823016087052924,1946476646,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1079,3,box,0.4730813058834189,0.0158022166618551,-1.927176854372424,831627493,True,complete,,True,complete,,top,False,expanded,single_top vs single_auto,False,False
+1077,1,cup,0.6061839428196113,-0.1089353379690555,-1.6875997252902322,1232663049,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1077,2,cup,0.6152371757141061,0.029342200541929,2.595964291246937,1521882819,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1077,3,cup,0.5260473120708302,0.0561040396923528,0.0005760713653777,606848653,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1077,1,bottle,0.582385548389512,0.0125195833910905,-1.3892809512739757,394992040,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1077,2,bottle,0.5344080957815386,-0.0201616633346654,0.4275588841886044,1790894999,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1077,3,bottle,0.5475667639796813,0.0267340730130985,-0.5757673514283623,590924746,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1077,1,box,0.5096437862259654,-0.0819494611073102,3.121968366300548,905115033,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1077,2,box,0.5485922778851868,0.0673031576155926,-0.576812242825393,1386692086,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1077,3,box,0.5648842519206541,-0.0735964152377226,0.1698290260448351,563867781,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,1,cup,0.6010330251558976,-0.0885870738760278,-2.41703932221368,1422217672,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,2,cup,0.5236196910212747,-0.0698934950830478,-0.3798782383500509,822373936,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,3,cup,0.4459482736877771,0.0394724783444458,2.313146626153891,1507856252,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,1,bottle,0.5609350709756231,0.0673477055227097,-0.302363213808698,766151441,False,plan,No feasible grasp candidate,False,placement,No feasible IK branch for motion waypoint,side,True,expanded,multi_top vs multi_auto,False,False
+1078,2,bottle,0.5482380833983083,-0.0681332443030408,2.9569773364341314,1624081261,False,plan,No feasible grasp candidate,False,placement,No feasible IK branch for motion waypoint,side,True,expanded,multi_top vs multi_auto,False,False
+1078,3,bottle,0.4511200443572348,-0.0277305027131099,-0.1123854383268403,831679178,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1078,1,box,0.4749367908160374,0.0619062019610015,2.480865356994764,1777654845,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,2,box,0.5448722526457189,0.0755730935126971,1.1566603883175055,543491641,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1078,3,box,0.4904560205269829,-0.0097059621085327,-1.8195232286471577,1692313021,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1079,1,cup,0.6095103705950083,0.0665159328756567,2.924685061314148,547621561,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1079,2,cup,0.5398198999472817,-0.0095294608429587,-0.2551081089167741,678458536,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1079,3,cup,0.539549337296949,0.0578337803556358,1.4799397630093347,22124483,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1079,1,bottle,0.5091978322721956,-0.0946740549460398,-0.3842534013978911,442253290,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1079,2,bottle,0.6062969855226501,-0.0311362715989921,-2.9734535866090823,119220296,False,plan,No feasible grasp candidate,True,complete,,side,True,expanded,multi_top vs multi_auto,True,False
+1079,3,bottle,0.4441878293907763,-0.0114290233353232,-2.9317463767331726,51204854,False,plan,No feasible grasp candidate,False,placement,No feasible IK branch for motion waypoint,side,True,expanded,multi_top vs multi_auto,False,False
+1079,1,box,0.5645910363121638,0.0439280758545262,2.719602977783853,1939528919,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1079,2,box,0.4400415032203237,-0.0982441980248661,2.8823016087052924,1946476646,False,transport,Distractor contact detected,False,transport,Distractor contact detected,top,False,expanded,multi_top vs multi_auto,False,False
+1079,3,box,0.4730813058834189,0.0158022166618551,-1.927176854372424,831627493,True,complete,,True,complete,,top,False,expanded,multi_top vs multi_auto,False,False
+1076,1,cup,0.5065523474115488,-0.0762984073101594,2.1537964734237933,1169620735,True,complete,,True,complete,,top,False,smoke,single_top vs single_auto,False,False
+1076,1,bottle,0.5805107413274482,-0.0128907259255813,1.4048304716552238,1756149650,False,plan,No feasible grasp candidate,True,complete,,side,True,smoke,single_top vs single_auto,True,False
+1076,1,box,0.5231272660740782,-0.0812559998182653,-0.2988217199217611,616611721,True,complete,,True,complete,,top,False,smoke,single_top vs single_auto,False,False
+1076,1,cup,0.5065523474115488,-0.0762984073101594,2.1537964734237933,1169620735,True,complete,,True,complete,,top,False,smoke,multi_top vs multi_auto,False,False
+1076,1,bottle,0.5805107413274482,-0.0128907259255813,1.4048304716552238,1756149650,False,plan,No feasible grasp candidate,True,complete,,side,True,smoke,multi_top vs multi_auto,True,False
+1076,1,box,0.5231272660740782,-0.0812559998182653,-0.2988217199217611,616611721,True,complete,,True,complete,,top,False,smoke,multi_top vs multi_auto,False,False

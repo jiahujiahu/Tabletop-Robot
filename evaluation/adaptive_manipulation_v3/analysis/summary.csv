@@ -1,0 +1,17 @@
+cohort,experiment,variant,trials,successes,correct_targets,side_selected,fallbacks,fallback_successes,push_selected,push_successes,redetections,distractor_contacts,table_contacts,mean_success_error_cm,success_rate
+expanded,adaptive,adaptive_blocked,9,9,9,0,0,0,9,9,9,0,0,0.35001481993933226,1.0
+expanded,adaptive,adaptive_clear,9,9,9,0,0,0,0,0,0,0,0,0.29939237249298667,1.0
+expanded,adaptive,blocked_direct_only,9,0,9,0,0,0,9,0,0,0,0,,0.0
+expanded,grasp,multi_auto,27,23,26,9,9,6,0,0,0,1,0,0.5701109101574939,0.8518518518518519
+expanded,grasp,multi_top,27,17,26,0,0,0,0,0,0,1,0,0.3574018986735106,0.6296296296296297
+expanded,grasp,single_auto,27,26,27,9,9,8,0,0,0,0,0,0.6210604265244288,0.9629629629629629
+expanded,grasp,single_side,27,16,27,27,0,0,0,0,0,0,1,0.8877040566035763,0.5925925925925926
+expanded,grasp,single_top,27,18,27,0,0,0,0,0,0,0,0,0.4775584545223767,0.6666666666666666
+smoke,adaptive,adaptive_blocked,1,1,1,0,0,0,1,1,1,0,0,0.34332372640509,1.0
+smoke,adaptive,adaptive_clear,1,1,1,0,0,0,0,0,0,0,0,0.21221945618406002,1.0
+smoke,adaptive,blocked_direct_only,1,0,1,0,0,0,1,0,0,0,0,,0.0
+smoke,grasp,multi_auto,3,3,3,1,1,1,0,0,0,0,0,0.7741884150928366,1.0
+smoke,grasp,multi_top,3,2,3,0,0,0,0,0,0,0,0,0.41486948409777996,0.6666666666666666
+smoke,grasp,single_auto,3,3,3,1,1,1,0,0,0,0,0,0.5645549813157866,1.0
+smoke,grasp,single_side,3,3,3,3,0,0,0,0,0,0,0,0.18895718532300332,1.0
+smoke,grasp,single_top,3,2,3,0,0,0,0,0,0,0,0,0.6866118048082099,0.6666666666666666

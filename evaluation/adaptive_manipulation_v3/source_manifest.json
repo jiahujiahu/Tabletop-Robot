@@ -1,0 +1,32 @@
+{
+  "archive": "adaptive_v3_20261210_050940_423187(1).zip",
+  "archive_sha256": "30166d77394f65dc44067e694e1eca40a12a8bcd6fc1f81e9ccb615e8e80797a",
+  "raw_files": {
+    "expanded_adaptive_1077.csv": "421256f6517cade0a4d229c7a57acb255de674e527c4ca9dd8741b378fa2562a",
+    "expanded_adaptive_1078.csv": "4ea9bd9c3f6cbd091b55392f61a0feb6dc979fa9b338a78b31e6d92ff971ac78",
+    "expanded_adaptive_1079.csv": "994ec51c77ffc76f2e6f000fbb86848d40ee6b5d83a914f98c25a7caa0e8c668",
+    "expanded_grasp_1077.csv": "6bbe0673602f7bd48ca27526f707d98c11e2130e0f925e273ade54aca6688fbc",
+    "expanded_grasp_1078.csv": "8a8ae47847ea3310bbecea3d0ede4b377c2e338bc3253e6cf041bf401f4b8679",
+    "expanded_grasp_1079.csv": "c21b832d41f1e821ad5468b3685a897ed25ae051d547e68cfec44e581d7e47f4",
+    "experiment_plan.json": "ac91a272bca36119332c27287e2366b0973a83c8e129feae935d2a198fb5593c",
+    "run_metadata.json": "9aca943b1d2f72c28f0ce144393ee3e8666c528261b9c7ca8d60b23681928df6",
+    "smoke_adaptive_1076.csv": "6b6401a1c4db04e89d63b544610611700cf737af452a5c147b479f70cf18bd47",
+    "smoke_grasp_1076.csv": "943ba1a8643591c3b7a64203ebc68eeed40fdc91afd3269831a7a3a39136653f"
+  },
+  "original_derived_files": {
+    "adaptive_success.png": "e42ccc0abce46f11583735e840fb0dec158b2477567057c899918c291c92902d",
+    "all_observed.csv": "220b535bbeb2351a980c82444a8857a6b00010da243d7a2f4723e2d80c7a994b",
+    "by_object.csv": "ee392aacfb3c914ad40f138fa251eb7d4ebad21d63f5dea6f757869faced8407",
+    "by_seed.csv": "3348b6ab54e2814c84e461be3c7a2b9f85c6a5ed03b86b38cd33f6ffe7eb1da1",
+    "failures.csv": "641f72fb579c86b6e9d2101954db4bb90598b2f94107490db81dc9540562fa01",
+    "grasp_success.png": "9405887416b2696a195c0381d3532313ce64467ac2c1d443875067de773e05c9",
+    "matched_top_vs_auto.csv": "808149015e629fa02b1105f6196d8d0062c5d8d977a5e503559b5206aea71f60",
+    "paired_summary.csv": "99abb134feb1a5762ddc9613932d6ccf7d4a197a3a8d887edbb01e551178cc84",
+    "run_coverage.csv": "f87e3aa5ec25c3dd9d1376b6eab0a0cb97b97e2761acf5e463bd2f0841c1e6a7",
+    "summary.csv": "fbf948112b747c00d1fd23824519b2f24c23495e98a1d154eb8c93cd3a1e9384"
+  },
+  "image_count": 37,
+  "unique_image_count": 23,
+  "analysis_script_git_blob": "668960ba04d83dda9abe348c3b51b330b83097b5",
+  "readme_base_git_blob": "2e114b42f547c540677df796690db13e82be6b58"
+}

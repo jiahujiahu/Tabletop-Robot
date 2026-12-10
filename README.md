@@ -17,7 +17,7 @@ flowchart LR
     C -. separate experiment .-> H[Top/side pre-grasp IK and RRT]
 ```
 
-The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT experiment is separate. Additional experimental prototypes now demonstrate executed RRT approach/carry and straight-line box pushing. An exploratory lift-success classifier was trained but is not deployed. A later adaptive manipulation prototype also demonstrates multi-object target selection, revised side grasp and geometric grasp-or-push selection. The initial V1 blocked push-to-grasp cases did not complete; the V2 repair subsequently completed all three matched restricted box tasks and all three tested side grasps. See [extended evaluation](evaluation/README.md), [V1 adaptive evaluation](evaluation/adaptive_manipulation/README.md) and [V2 adaptive evaluation](evaluation/adaptive_manipulation_v2/README.md) for measured outcomes and limitations.
+The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT experiment is separate. Additional experimental prototypes now demonstrate executed RRT approach/carry and straight-line box pushing. An exploratory lift-success classifier was trained but is not deployed. A later adaptive manipulation prototype also demonstrates multi-object target selection, revised side grasp and geometric grasp-or-push selection. The initial V1 blocked push-to-grasp cases did not complete; the V2 repair subsequently completed all three matched restricted box tasks and all three tested side grasps. V3 adds automatic top-or-side planning and expanded evaluation, including completed closed-loop push-to-grasp tasks. See [extended evaluation](evaluation/README.md), [V1](evaluation/adaptive_manipulation/README.md), [V2](evaluation/adaptive_manipulation_v2/README.md) and [V3 results](evaluation/adaptive_manipulation_v3/README.md) for measured outcomes and limitations.
 
 ## Repository guide
 
@@ -43,6 +43,12 @@ The original batch pipeline uses IK and joint interpolation; its pre-grasp RRT e
 | `MIE1075_Adaptive_Manipulation_V2.ipynb` | V2 Colab runner |
 | `ADAPTIVE_MANIPULATION_V2.md` | V2 methods and reproduction commands |
 | `evaluation/adaptive_manipulation_v2/` | V2 recorded outcomes, matched comparisons, figures and provenance |
+| `mie1075_adaptive_manipulation_v3.py` | Automatic top-or-side selection and adaptive pushing |
+| `test_mie1075_adaptive_v3.py` | V3 policy and control-flow tests |
+| `mie1075_v3_analysis.py` | Manifest-based coverage and paired analysis |
+| `MIE1075_Adaptive_Manipulation_V3.ipynb` | V3 smoke and expanded evaluation runner |
+| `ADAPTIVE_MANIPULATION_V3.md` | V3 policy, test design and reproduction commands |
+| `evaluation/adaptive_manipulation_v3/` | Final V3 recorded results, figures and provenance |
 | `mie1075_final_results.csv` | Original 30-trial results; do not overwrite |
 | `mie1075_results/detect/weights/best.pt` | Trained detector checkpoint |
 | `requirements.txt` | General Python dependencies |
@@ -211,13 +217,47 @@ V2 introduces contact-aware grasp candidate search and collision-screened pushin
 
 ![Matched side-grasp versions](evaluation/adaptive_manipulation_v2/figures/side_grasp_versions.png)
 
-All three restricted V2 box trials completed physical pushing, fresh visual detection, grasping and placement without recorded distractor contact. Mean estimated grasp clearance increased from 8.870 to 43.156 mm; mean final placement error was 0.363 cm. All three side-grasp cases had two physical finger contacts and completed placement (mean error 0.189 cm). The bottle still failed top-grasp planning in the matched single/multi-object cases; automatic top/side fallback remains future work. These are small controlled simulation tests, not a general robustness or continuous collision-free guarantee.
+All three restricted V2 box trials completed physical pushing, fresh visual detection, grasping and placement without recorded distractor contact. Mean estimated grasp clearance increased from 8.870 to 43.156 mm; mean final placement error was 0.363 cm. All three side-grasp cases had two physical finger contacts and completed placement (mean error 0.189 cm). The bottle still failed top-grasp planning in the matched single/multi-object cases; automatic top/side fallback is evaluated in the V3 follow-up below. These are small controlled simulation tests, not a general robustness or continuous collision-free guarantee.
 
 See the [V2 experimental report](evaluation/adaptive_manipulation_v2/README.md), [summary CSV](evaluation/adaptive_manipulation_v2/tables/experiment_summary.csv), [failure details](evaluation/adaptive_manipulation_v2/tables/failure_details.csv) and [V2 methods](ADAPTIVE_MANIPULATION_V2.md). [Open the V2 notebook in Colab](https://colab.research.google.com/github/jiahujiahu/Tabletop-Robot/blob/main/MIE1075_Adaptive_Manipulation_V2.ipynb) after the files are committed. To rebuild recorded tables and figures without rerunning physics:
 
 ```bash
 python -m pip install pandas numpy matplotlib
 python evaluation/adaptive_manipulation_v2/reproduce_analysis.py
+```
+
+## Adaptive manipulation V3 — expanded evaluation
+
+V3 automatically selects the first feasible top or side grasp plan, and retains V2's closed-loop pushing for restricted box scenes. All **162 expanded executions and 18 smoke executions** were recorded across eight complete batches. The expanded cohort uses seeds 1077, 1078 and 1079; the variants share target scene groups and are not independent observations to add to the 120-trial main evaluation.
+
+| Expanded grasp strategy | Successful / total | Rate | Successful-only mean XY error |
+| --- | ---: | ---: | ---: |
+| Single fixed top | 18/27 | 66.7% | 0.478 cm |
+| Single fixed side | 16/27 | 59.3% | 0.888 cm |
+| Single automatic | **26/27** | **96.3%** | 0.621 cm |
+| Multi fixed top | 17/27 | 63.0% | 0.357 cm |
+| Multi automatic | **23/27** | **85.2%** | 0.570 cm |
+
+![Expanded grasp success](evaluation/adaptive_manipulation_v3/analysis/grasp_success.png)
+
+In 54 matched top-versus-automatic comparisons, automatic selection recovered 14 previously unsuccessful tasks (eight single-object and six multi-object), with no observed regression of a successful top case. This compares the V3 fixed-top control with the V3 automatic policy, not the historical original pipeline. Bottle fetching improved from 0/9 to 8/9 in single-object and 0/9 to 6/9 in multi-object conditions.
+
+| Expanded adaptive condition | Result |
+| --- | --- |
+| Clear direct grasp | 9/9 complete |
+| Blocked direct-only | 9/9 guard rejections; 0/9 complete |
+| Blocked push-to-grasp | **9/9 complete**, no recorded distractor or robot-table contact |
+
+![Expanded push clearance](evaluation/adaptive_manipulation_v3/analysis/push_clearance.png)
+
+Mean estimated grasp clearance increased from 6.68 mm to 42.07 mm after pushing; mean final placement error was 0.350 cm. All nine pushes used +X and a 90-degree wrist orientation. Remaining automatic-grasp failures comprise three placement IK failures, one lift slip and one transport distractor-contact abort. The policy is geometry-based with AI perception; it is not a learned grasp policy or a general collision-free guarantee.
+
+See [full V3 experimental report](evaluation/adaptive_manipulation_v3/README.md), [summary](evaluation/adaptive_manipulation_v3/analysis/summary.csv), [matched comparison](evaluation/adaptive_manipulation_v3/analysis/paired_summary.csv) and [runtime metadata](evaluation/adaptive_manipulation_v3/run_metadata.json). [Open V3 notebook in Colab](https://colab.research.google.com/github/jiahujiahu/Tabletop-Robot/blob/main/MIE1075_Adaptive_Manipulation_V3.ipynb). To regenerate recorded analysis without running physics:
+
+```bash
+python -m pip install pandas numpy matplotlib
+python mie1075_v3_analysis.py evaluation/adaptive_manipulation_v3
+python evaluation/adaptive_manipulation_v3/reproduce_extra.py
 ```
 
 ## Separate pre-grasp planning experiment
@@ -267,8 +307,8 @@ python -X faulthandler -u mie1075_live_demo.py --object box --gif outputs/box_de
 - The box uses top-face depth points when suitable; placement uses simulator object position to calculate the held-object height offset.
 - The original batch workflow uses top grasp and joint interpolation. The extension has demonstrated RRT approach/carry execution and straight-line box pushing in three simple cases each, not fully collision-free manipulation.
 - The extended evaluation adds 90 trials and a small paired ablation; lifting stability remains the main observed failure mode in the original pipeline. The legacy side grasp failed at IK approach in all 90 full-set cases. V1 reached grasp in three matched cases and completed one; V2 completed all three with bilateral finger contact. The exploratory lift predictor underperformed the majority baseline.
-- Multi-object fetching and rule-based grasp-or-push selection are demonstrated in limited controlled cases. V2 completed three restricted box push-to-grasp trials without recorded distractor contact. Bottle top-grasp feasibility, automatic top/side fallback, wider scene validation, generalized clutter handling, unknown-object evaluation, unrestricted 6D pose estimation and hardware validation remain unresolved or unverified.
+- V3 demonstrates automatic top/side selection and completed restricted push-to-grasp in the expanded simulation. Bottle top-grasp planning remains infeasible in the tested V3 control; side fallback improves completion but placement IK, lift stability and distractor contact still cause failures. Generalized clutter, unknown-object evaluation, unrestricted 6D pose estimation and hardware validation remain unverified.
 
 ## Collaboration
 
-Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. The V2 update adds a separate experimental algorithm and recorded evaluation; the original algorithm files, checkpoint and prior recorded results remain unchanged.
+Preserve the original checkpoint and recorded evaluation. Use a separate branch for extensions, save generated outputs separately and review changes before merging. Do not commit local paths, credentials or private course information. V3 is a separate experimental algorithm. This results update adds recorded data, analysis and documentation; the algorithm files, checkpoint and prior recorded results remain unchanged.
