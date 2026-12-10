@@ -1,0 +1,16 @@
+experiment,object,variant,trials,successes,push_successes,redetections,success_rate
+adaptive,box,adaptive_blocked,3,3,3,3,1.0
+adaptive,box,adaptive_clear,3,3,0,0,1.0
+adaptive,box,blocked_direct_only,3,0,0,0,0.0
+multi,bottle,multi,1,0,0,0,0.0
+multi,bottle,single,1,0,0,0,0.0
+multi,box,multi,1,1,0,0,1.0
+multi,box,single,1,1,0,0,1.0
+multi,cup,multi,1,1,0,0,1.0
+multi,cup,single,1,1,0,0,1.0
+side,bottle,side_fixed,1,1,0,0,1.0
+side,bottle,top_control,1,0,0,0,0.0
+side,box,side_fixed,1,1,0,0,1.0
+side,box,top_control,1,1,0,0,1.0
+side,cup,side_fixed,1,1,0,0,1.0
+side,cup,top_control,1,1,0,0,1.0

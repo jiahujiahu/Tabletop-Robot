@@ -1,0 +1,4 @@
+object,seed,trial,camera_seed,candidate_count,azimuth_deg,grasp_axial_offset_m,grasp_height_offset_m,actual_finger_contacts,grasp_contacts,lifted,success,final_xy_error_m
+cup,1076,1,1169620735,15,36.17650518685779,0.0,0.01,"[9, 10]",2.0,True,True,0.0005694902797904
+bottle,1076,1,1756149650,1,-1.3908810492710075,0.0,0.0,"[9, 10]",2.0,True,True,0.0044550142142729
+box,1076,1,616611721,1,-8.838297353637794,0.025,0.014,"[9, 10]",2.0,True,True,0.0006442110656268

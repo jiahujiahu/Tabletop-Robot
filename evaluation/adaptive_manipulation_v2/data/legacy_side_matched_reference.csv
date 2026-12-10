@@ -1,0 +1,4 @@
+experiment,variant,seed,trial,object,start_x,start_y,yaw_rad,camera_seed,stage,error,success,grasp_contacts,final_xy_error_m
+side,side,1076,1,cup,0.5065523474115488,-0.0762984073101594,2.1537964734237933,1169620735,approach,IK target not reached (error 0.168 m),False,,
+side,side,1076,1,bottle,0.5805107413274482,-0.0128907259255813,1.4048304716552238,1756149650,approach,IK target not reached (error 0.231 m),False,,
+side,side,1076,1,box,0.5231272660740782,-0.0812559998182653,-0.2988217199217611,616611721,approach,IK target not reached (error 0.182 m),False,,

@@ -1,0 +1,22 @@
+experiment,variant,seed,trial,object,camera_seed,stage_v1,stage_v2,error_v1,error_v2,success_v1,success_v2,final_xy_error_m_v1,final_xy_error_m_v2,distractor_contact_v1,distractor_contact_v2
+adaptive,adaptive_clear,1076,1,box,616611721,complete,complete,,,True,True,0.0021221945618406,0.0021221945618406,False,False
+adaptive,blocked_direct_only,1076,1,box,616611721,plan,plan,Direct-only control rejected by feasibility guard,Direct-only control rejected by feasibility guard,False,False,,,False,False
+adaptive,adaptive_blocked,1076,1,box,616611721,push,complete,Distractor contact detected,,False,True,,0.0034332372640509,True,False
+adaptive,adaptive_clear,1076,2,box,2507914,complete,complete,,,True,True,0.0058417975958051,0.0058417975958051,False,False
+adaptive,blocked_direct_only,1076,2,box,2507914,plan,plan,Direct-only control rejected by feasibility guard,Direct-only control rejected by feasibility guard,False,False,,,False,False
+adaptive,adaptive_blocked,1076,2,box,2507914,push,complete,Distractor contact detected,,False,True,,0.0030072212792601,True,False
+adaptive,adaptive_clear,1076,3,box,650929879,complete,complete,,,True,True,0.0008922540984704,0.0008922540984704,False,False
+adaptive,blocked_direct_only,1076,3,box,650929879,plan,plan,Direct-only control rejected by feasibility guard,Direct-only control rejected by feasibility guard,False,False,,,False,False
+adaptive,adaptive_blocked,1076,3,box,650929879,push,complete,Distractor contact detected,,False,True,,0.0044532466416113,True,False
+side,top_control,1076,1,cup,1169620735,complete,complete,,,True,True,0.0089745179043112,0.0121242451630415,False,False
+side,side_fixed,1076,1,cup,1169620735,grasp,complete,Both fingers did not contact object,,False,True,,0.0005694902797904,False,False
+side,top_control,1076,1,bottle,1756149650,plan,plan,No feasible grasp candidate,No feasible grasp candidate,False,False,,,False,False
+side,side_fixed,1076,1,bottle,1756149650,grasp,complete,Both fingers did not contact object,,False,True,,0.0044550142142729,False,False
+side,top_control,1076,1,box,616611721,complete,complete,,,True,True,0.0016079909331227,0.0016079909331227,False,False
+side,side_fixed,1076,1,box,616611721,complete,complete,,,True,True,0.0042369041356712,0.0006442110656268,False,False
+multi,single,1076,1,cup,1169620735,complete,complete,,,True,True,0.0089745179043112,0.0121242451630415,False,False
+multi,multi,1076,1,cup,1169620735,complete,complete,,,True,True,0.0076606370112838,0.0076606370112838,False,False
+multi,single,1076,1,bottle,1756149650,plan,plan,No feasible grasp candidate,No feasible grasp candidate,False,False,,,False,False
+multi,multi,1076,1,bottle,1756149650,plan,plan,No feasible grasp candidate,No feasible grasp candidate,False,False,,,False,False
+multi,single,1076,1,box,616611721,complete,complete,,,True,True,0.0016079909331227,0.0016079909331227,False,False
+multi,multi,1076,1,box,616611721,complete,complete,,,True,True,0.0006367526706718,0.0006367526706718,False,False

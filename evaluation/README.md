@@ -164,3 +164,7 @@ The script reads the preserved raw CSVs and original root CSV, and rewrites only
 ## 8. Later adaptive manipulation follow-up
 
 The [December 9 adaptive evaluation](adaptive_manipulation/README.md) adds 21 condition records (18 distinct stored payloads), including matched single/multi-object controls, three revised side-grasp tests and nine adaptive-policy condition records. Multi-object fetching completed 2/3, revised side grasp completed 1/3 (approach 3/3), and clear adaptive grasp completed 3/3. All three blocked adaptive push attempts aborted on distractor contact. These results are separate from the 120-trial main evaluation and do not overwrite the legacy side-grasp records. See the linked report for failure analysis, figures, raw-data mapping and reproduction.
+
+## 9. Adaptive manipulation V2 repair
+
+The [V2 evaluation](adaptive_manipulation_v2/README.md) preserves V1 and adds a matched 21-condition follow-up (18 distinct payloads). Restricted push-to-grasp improved from 0/3 to 3/3, and side-grasp full-task completion from 1/3 to 3/3. The mean successful final placement errors were 0.363 and 0.189 cm respectively. Multi-object fetching remains 2/3; bottle top-grasp planning is unresolved. No V2 cases are added to the original 120-trial evaluation. See the linked report for provenance, figures, failures and exact CSV reconstruction.

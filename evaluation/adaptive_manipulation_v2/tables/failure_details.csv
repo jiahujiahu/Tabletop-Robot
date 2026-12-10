@@ -1,0 +1,7 @@
+experiment,variant,seed,trial,object,camera_seed,stage,error,classification,candidate_count,grasp_plan_rejections,contact_detail
+adaptive,blocked_direct_only,1076,1,box,616611721,plan,Direct-only control rejected by feasibility guard,intentional control rejection,0,,
+adaptive,blocked_direct_only,1076,2,box,2507914,plan,Direct-only control rejected by feasibility guard,intentional control rejection,0,,
+adaptive,blocked_direct_only,1076,3,box,650929879,plan,Direct-only control rejected by feasibility guard,intentional control rejection,0,,
+side,top_control,1076,1,bottle,1756149650,plan,No feasible grasp candidate,unresolved top-grasp feasibility,25,"{""waypoint_0_ik_or_collision"": 2, ""waypoint_1_ik_or_collision"": 4, ""waypoint_2_ik_or_collision"": 19}",
+multi,single,1076,1,bottle,1756149650,plan,No feasible grasp candidate,unresolved top-grasp feasibility,25,"{""waypoint_0_ik_or_collision"": 2, ""waypoint_1_ik_or_collision"": 4, ""waypoint_2_ik_or_collision"": 19}",
+multi,multi,1076,1,bottle,1756149650,plan,No feasible grasp candidate,unresolved top-grasp feasibility,25,"{""waypoint_0_ik_or_collision"": 2, ""waypoint_1_ik_or_collision"": 4, ""waypoint_2_ik_or_collision"": 19}",

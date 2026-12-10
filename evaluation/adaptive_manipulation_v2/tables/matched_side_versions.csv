@@ -1,0 +1,4 @@
+object,camera_seed,legacy_success,v1_success,v2_success,legacy_stage,v1_stage,v2_stage,final_xy_error_cm_v2
+cup,1169620735,False,False,True,approach,grasp,complete,0.05694902797904
+bottle,1756149650,False,False,True,approach,grasp,complete,0.44550142142729
+box,616611721,False,True,True,approach,complete,complete,0.06442110656268

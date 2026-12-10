@@ -1,0 +1,3 @@
+classification,stage,error,condition_records
+intentional control rejection,plan,Direct-only control rejected by feasibility guard,3
+unresolved top-grasp feasibility,plan,No feasible grasp candidate,3

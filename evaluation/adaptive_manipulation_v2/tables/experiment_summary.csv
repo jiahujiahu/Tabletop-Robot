@@ -1,0 +1,8 @@
+experiment,variant,trials,successes,success_rate,correct_targets,push_successes,redetections,distractor_contacts,mean_success_final_xy_cm
+adaptive,adaptive_blocked,3,3,1.0,3,3,3,0,0.3631235061640767
+adaptive,adaptive_clear,3,3,1.0,3,0,0,0,0.29520820853720336
+adaptive,blocked_direct_only,3,0,0.0,3,0,0,0,
+multi,multi,3,2,0.6666666666666666,3,0,0,0,0.41486948409778
+multi,single,3,2,0.6666666666666666,3,0,0,0,0.68661180480821
+side,side_fixed,3,3,1.0,3,0,0,0,0.18895718532300332
+side,top_control,3,2,0.6666666666666666,3,0,0,0,0.68661180480821
