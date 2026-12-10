@@ -1,0 +1,16 @@
+source,variant,object,trials,successes,target_correct,push_successes,success_rate
+adaptive.csv,adaptive_blocked,box,3,0,3,0,0.0
+adaptive.csv,adaptive_clear,box,3,3,3,0,1.0
+adaptive.csv,blocked_direct_only,box,3,0,3,0,0.0
+multi.csv,multi,bottle,1,0,1,0,0.0
+multi.csv,multi,box,1,1,1,0,1.0
+multi.csv,multi,cup,1,1,1,0,1.0
+multi.csv,single,bottle,1,0,1,0,0.0
+multi.csv,single,box,1,1,1,0,1.0
+multi.csv,single,cup,1,1,1,0,1.0
+side.csv,side_fixed,bottle,1,0,1,0,0.0
+side.csv,side_fixed,box,1,1,1,0,1.0
+side.csv,side_fixed,cup,1,0,1,0,0.0
+side.csv,top_control,bottle,1,0,1,0,0.0
+side.csv,top_control,box,1,1,1,0,1.0
+side.csv,top_control,cup,1,1,1,0,1.0
