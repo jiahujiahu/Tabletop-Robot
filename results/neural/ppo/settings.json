@@ -1,0 +1,44 @@
+{
+  "method": "ppo",
+  "seed": 17,
+  "detector": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a",
+  "controller": {
+    "pool": 3,
+    "side_budget": 42,
+    "rrt_iterations": 90,
+    "detours": 2,
+    "step_rad": 0.035,
+    "retries": 1,
+    "max_slip": 0.014,
+    "force_floor": 0.25,
+    "min_balance": 0.12,
+    "max_obs_retries": 1,
+    "min_opposition": 0.35,
+    "max_penetration": 0.008,
+    "image_log": false,
+    "record_gif": false,
+    "hand_clearance_m": 0.003,
+    "screening": "buffered",
+    "planner": "shortcut",
+    "rank_grasps": true,
+    "bottle_test": true,
+    "allow_push": true,
+    "rgb_sigma": 0.0,
+    "depth_sigma_mm": 0.0,
+    "shape_variant": false
+  },
+  "smoke": true,
+  "train": [
+    3501,
+    3502,
+    3503,
+    3504,
+    3505,
+    3506
+  ],
+  "test": [
+    3601,
+    3602
+  ],
+  "trials": 1
+}

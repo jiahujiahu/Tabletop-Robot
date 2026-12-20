@@ -1,0 +1,4 @@
+# Gaussian sensor noise. RGB uses 8-bit intensity levels.
+hand_clearance_m: 0.003
+rgb_sigma: 12
+depth_sigma_mm: 4

@@ -1,0 +1,5 @@
+# Distances in metres. Angles in radians.
+hand_clearance_m: 0.003
+pool: 3
+retries: 1
+screening: buffered

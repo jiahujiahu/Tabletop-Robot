@@ -1,0 +1,449 @@
+{
+  "seed": 1076,
+  "trial": 1,
+  "name": "cup",
+  "layout": "single",
+  "x": 0.5065523474115488,
+  "y": -0.07629840731015947,
+  "yaw": 2.1537964734237933,
+  "camera": 1169620735,
+  "mass": 0.1,
+  "friction": 0.5,
+  "offset": 0.0,
+  "randomized": false,
+  "policy": "geometry",
+  "events": [
+    {
+      "t": 14.55184,
+      "event": "observation",
+      "stage": "detect",
+      "camera": 1169620735,
+      "confidence": 0.9212260842323303,
+      "score_iou": 0.9626340270042419,
+      "xy": [
+        0.5076378618384458,
+        -0.07879965824867015
+      ],
+      "gap_m": null,
+      "detections": 1
+    },
+    {
+      "t": 14.60574,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "scores": {
+        "top": 2.0,
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 23.81892,
+      "event": "search",
+      "stage": "plan",
+      "mode": "top",
+      "stats": {
+        "carry_edge_or_payload": 21,
+        "approach_ik_or_arm_path": 2,
+        "align_ik_or_arm_path": 2
+      },
+      "seconds": 9.213081287000023,
+      "candidates": [],
+      "selected": null
+    },
+    {
+      "t": 23.81908,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|0|side",
+      "action": "side",
+      "scores": {
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 27.50097,
+      "event": "search",
+      "stage": "plan",
+      "mode": "side",
+      "stats": {
+        "align_ik_or_arm_path": 8,
+        "approach_ik_or_arm_path": 11,
+        "align_edge_or_payload": 1,
+        "carry_ik_or_arm_path": 5,
+        "grasp_ik_or_arm_path": 2,
+        "lift_ik_or_arm_path": 1
+      },
+      "seconds": 3.6817738519998784,
+      "candidates": [
+        {
+          "id": "side-28",
+          "score": 0.6548879105714553,
+          "terms": {
+            "stability": 0.9484951009467227,
+            "clearance": 0.8687592666628293,
+            "placement": 0.3429046688159494,
+            "economy": 0.09867331500958809,
+            "alignment": 0.6976763260710311
+          },
+          "preview": {
+            "width": 0.033,
+            "stability": 0.9484951009467227,
+            "opposition": 0.9998748110601038,
+            "gaps": [
+              -0.0007046341590314241,
+              0.0005339895937225268
+            ]
+          },
+          "path": [
+            "approach",
+            "align",
+            "grasp",
+            "lift",
+            "carry",
+            "place",
+            "retreat"
+          ]
+        }
+      ],
+      "selected": "side-28"
+    },
+    {
+      "t": 27.50104,
+      "event": "attempt",
+      "stage": "plan",
+      "number": 1,
+      "candidate": "side-28",
+      "score": 0.6548879105714553
+    },
+    {
+      "t": 28.00849,
+      "event": "waypoint",
+      "stage": "approach",
+      "error_m": 0.0015965161873742455,
+      "edges": 1
+    },
+    {
+      "t": 28.14992,
+      "event": "waypoint",
+      "stage": "align",
+      "error_m": 0.0004694289523786308,
+      "edges": 1
+    },
+    {
+      "t": 28.23835,
+      "event": "waypoint",
+      "stage": "grasp",
+      "error_m": 0.00022900730546955236,
+      "edges": 1
+    },
+    {
+      "t": 28.29599,
+      "event": "grip_check",
+      "stage": "close",
+      "force_n": [
+        19.999110990377858,
+        19.99965186979907
+      ],
+      "balance": 0.99997295555819,
+      "drift_m": 0.0,
+      "openings_m": [
+        0.03240978968364291,
+        0.03240812278851758
+      ],
+      "stable": true
+    },
+    {
+      "t": 29.0408,
+      "event": "failed_grasp",
+      "stage": "close",
+      "reason": "Measured grip changed the path: carry_ik_or_arm_path",
+      "candidate": "side-28"
+    },
+    {
+      "t": 31.2413,
+      "event": "returned_for_retry",
+      "stage": "recover",
+      "excluded": "side-28"
+    },
+    {
+      "t": 40.35726,
+      "event": "observation",
+      "stage": "reacquire",
+      "camera": 1169620735,
+      "confidence": 0.9164096713066101,
+      "score_iou": 0.9348821640014648,
+      "xy": [
+        0.507498046391293,
+        -0.07745398218672069
+      ],
+      "gap_m": null,
+      "detections": 1
+    },
+    {
+      "t": 40.35749,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|1|side,top",
+      "action": "top",
+      "scores": {
+        "top": 2.0,
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 52.74882,
+      "event": "search",
+      "stage": "plan",
+      "mode": "top",
+      "stats": {
+        "carry_edge_or_payload": 20,
+        "align_ik_or_arm_path": 2,
+        "grasp_ik_or_arm_path": 1,
+        "carry_ik_or_arm_path": 1,
+        "approach_ik_or_arm_path": 1
+      },
+      "seconds": 12.391241893999904,
+      "candidates": [],
+      "selected": null
+    },
+    {
+      "t": 52.74898,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|1|side",
+      "action": "side",
+      "scores": {
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 55.11865,
+      "event": "search",
+      "stage": "plan",
+      "mode": "side",
+      "stats": {
+        "align_ik_or_arm_path": 8,
+        "approach_ik_or_arm_path": 6,
+        "carry_ik_or_arm_path": 1,
+        "grasp_ik_or_arm_path": 1
+      },
+      "seconds": 2.3696268419998887,
+      "candidates": [
+        {
+          "id": "side-16",
+          "score": 0.7619551344257559,
+          "terms": {
+            "stability": 0.9474142017902513,
+            "clearance": 0.7799466139418051,
+            "placement": 0.8296952191741419,
+            "economy": 0.23288067507068422,
+            "alignment": 0.8187307530779818
+          },
+          "preview": {
+            "width": 0.033,
+            "stability": 0.9474142017902513,
+            "opposition": 0.9998687989780597,
+            "gaps": [
+              0.0005404513381693935,
+              -0.0007260309072852928
+            ]
+          },
+          "path": [
+            "approach",
+            "align",
+            "grasp",
+            "lift",
+            "carry",
+            "place",
+            "retreat"
+          ]
+        }
+      ],
+      "selected": "side-16"
+    },
+    {
+      "t": 55.11867,
+      "event": "attempt",
+      "stage": "plan",
+      "number": 2,
+      "candidate": "side-16",
+      "score": 0.7619551344257559
+    },
+    {
+      "t": 55.79538,
+      "event": "waypoint",
+      "stage": "approach",
+      "error_m": 0.0016007953603767305,
+      "edges": 1
+    },
+    {
+      "t": 55.96011,
+      "event": "waypoint",
+      "stage": "align",
+      "error_m": 0.0004673627763350733,
+      "edges": 1
+    },
+    {
+      "t": 56.10036,
+      "event": "waypoint",
+      "stage": "grasp",
+      "error_m": 0.0002258876139500688,
+      "edges": 1
+    },
+    {
+      "t": 56.22487,
+      "event": "grip_check",
+      "stage": "close",
+      "force_n": [
+        19.85631681512814,
+        20.14561148405729
+      ],
+      "balance": 0.9856398169319361,
+      "drift_m": 0.0,
+      "openings_m": [
+        0.03235562532270448,
+        0.032489144479074354
+      ],
+      "stable": true
+    },
+    {
+      "t": 57.52666,
+      "event": "failed_grasp",
+      "stage": "close",
+      "reason": "Measured grip changed the path: carry_ik_or_arm_path",
+      "candidate": "side-16"
+    },
+    {
+      "t": 58.28544,
+      "event": "abort",
+      "stage": "close",
+      "reason": "Measured grip changed the path: carry_ik_or_arm_path"
+    }
+  ],
+  "transitions": [
+    {
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "reward": -0.15,
+      "next_state": "cup|0|open|0|0|side",
+      "next_actions": [
+        "side"
+      ],
+      "terminal": false
+    },
+    {
+      "state": "cup|0|open|0|0|side",
+      "action": "side",
+      "reward": -0.3,
+      "next_state": "cup|0|open|0|1|side,top",
+      "next_actions": [
+        "top",
+        "side"
+      ],
+      "terminal": false
+    },
+    {
+      "state": "cup|0|open|0|1|side,top",
+      "action": "top",
+      "reward": -0.15,
+      "next_state": "cup|0|open|0|1|side",
+      "next_actions": [
+        "side"
+      ],
+      "terminal": false
+    },
+    {
+      "state": "cup|0|open|0|1|side",
+      "action": "side",
+      "reward": -1.0,
+      "next_state": null,
+      "next_actions": [],
+      "terminal": true
+    }
+  ],
+  "status": "complete",
+  "target_correct": true,
+  "observations": 2,
+  "attempts": 2,
+  "retries": 1,
+  "camera_retries": 0,
+  "candidates": 96,
+  "rrt_calls": 0,
+  "rrt_connected": 0,
+  "planning_s": 28.177247756999805,
+  "max_slip_m": 0.0,
+  "release_clearance_m": null,
+  "error_xy_m": null,
+  "stage": "close",
+  "error": "Measured grip changed the path: carry_ik_or_arm_path",
+  "reward": -1.6,
+  "selected_mode": "side",
+  "decision_trace": [
+    "top",
+    "side",
+    "top",
+    "side"
+  ],
+  "push_recommended": false,
+  "push_started": false,
+  "push_contact": false,
+  "push_physical": false,
+  "push_verified": false,
+  "obstacle_contact": false,
+  "table_contact": false,
+  "arm_contact": false,
+  "payload_contact": false,
+  "rrt_executed": false,
+  "lifted": false,
+  "transported": false,
+  "released": false,
+  "on_table": false,
+  "placement_success": false,
+  "success": false,
+  "first_attempt_success": false,
+  "recovered_success": false,
+  "carry_cost_rad": 0.0,
+  "fixture": {
+    "center": [
+      0.61882,
+      -0.0023651,
+      0.75316
+    ],
+    "radius_m": 0.01,
+    "moving": false,
+    "settings": {
+      "pool": 1,
+      "side_budget": 42,
+      "rrt_iterations": 160,
+      "detours": 2,
+      "step_rad": 0.035,
+      "retries": 1,
+      "max_slip": 0.014,
+      "force_floor": 0.25,
+      "min_balance": 0.12,
+      "max_obs_retries": 1,
+      "min_opposition": 0.35,
+      "max_penetration": 0.008,
+      "image_log": true,
+      "record_gif": false,
+      "hand_clearance_m": 0.0,
+      "screening": "buffered",
+      "planner": "direct",
+      "rank_grasps": true,
+      "bottle_test": true,
+      "allow_push": true,
+      "rgb_sigma": 0.0,
+      "depth_sigma_mm": 0.0,
+      "shape_variant": false
+    }
+  },
+  "obstacles": [],
+  "seconds": 58.285578766999606,
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a"
+}

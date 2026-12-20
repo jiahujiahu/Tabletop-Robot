@@ -28,3 +28,5 @@ reproduced_results.csv
 .pytest_cache/
 .ruff_cache/
 .coverage
+
+!models/best.pt

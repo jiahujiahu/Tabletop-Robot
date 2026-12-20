@@ -1,0 +1,13 @@
+radius_mm,planner,success,detour,contact,search_s,carry_rad,candidates,stage,reason
+10,direct,False,False,False,28.177248,,96,close,Measured grip changed the path: carry_ik_or_arm_path
+10,rrt,True,True,False,2.119808,1.362376,2,complete,
+10,star,True,True,False,6.196905,1.254314,1,complete,
+10,shortcut,True,True,False,6.997406,1.254314,1,complete,
+14,direct,True,False,False,10.291805,4.187816,9,complete,
+14,rrt,True,True,False,4.53964,1.362376,2,complete,
+14,star,True,True,False,5.575883,1.25601,1,complete,
+14,shortcut,True,True,False,6.150347,1.256,1,complete,
+18,direct,True,False,False,3.086591,4.004851,3,complete,
+18,rrt,True,True,False,1.811778,1.70008,1,complete,
+18,star,True,True,False,4.026689,1.422275,1,complete,
+18,shortcut,True,True,False,4.11721,1.42226,1,complete,

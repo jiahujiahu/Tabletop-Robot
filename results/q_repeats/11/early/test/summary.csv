@@ -1,0 +1,6 @@
+policy,layout,n,successes,success_pct,first_pass,retries,recovered,push_started,push_verified,obstacle_contacts,table_contacts,arm_contacts,payload_contacts,rrt_connected,rrt_calls,rrt_executed,mean_success_xy_mm,mean_candidates,mean_seconds
+rl,blocked,1,1,100.0,1,0,0,1,1,0,0,0,0,0,0,0,0.25,3,3.191
+rl,clear,1,1,100.0,1,0,0,0,0,0,0,0,0,0,1,0,0.75,42,8.065
+rl,multi,3,3,100.0,3,0,0,0,0,0,0,0,0,0,1,0,0.28,41.67,10.687
+rl,single,3,3,100.0,3,0,0,0,0,0,0,0,0,0,0,0,0.5,5,6.594
+rl,tasks,8,8,100.0,8,0,0,1,1,0,0,0,0,0,2,0,0.42,23.12,7.887

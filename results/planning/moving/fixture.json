@@ -1,0 +1,254 @@
+{
+  "seed": 1076,
+  "trial": 1,
+  "name": "cup",
+  "layout": "single",
+  "x": 0.5065523474115488,
+  "y": -0.07629840731015947,
+  "yaw": 2.1537964734237933,
+  "camera": 1169620735,
+  "mass": 0.1,
+  "friction": 0.5,
+  "offset": 0.0,
+  "randomized": false,
+  "policy": "geometry",
+  "events": [
+    {
+      "t": 8.03812,
+      "event": "observation",
+      "stage": "detect",
+      "camera": 1169620735,
+      "confidence": 0.9251407980918884,
+      "score_iou": 0.9585689902305603,
+      "xy": [
+        0.5076378618384458,
+        -0.07879965824867015
+      ],
+      "gap_m": null,
+      "detections": 2
+    },
+    {
+      "t": 8.08341,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "scores": {
+        "top": 2.0,
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 8.54526,
+      "event": "search",
+      "stage": "plan",
+      "mode": "top",
+      "stats": {},
+      "seconds": 0.46181094799976563,
+      "candidates": [
+        {
+          "id": "top-0",
+          "score": 0.818402288910864,
+          "terms": {
+            "stability": 0.8309425721540807,
+            "clearance": 0.9217972225309029,
+            "placement": 1.0,
+            "economy": 0.5201143044043387,
+            "alignment": 0.6065306597126334
+          },
+          "preview": {
+            "width": 0.031,
+            "stability": 0.8309425721540807,
+            "opposition": 0.9999999999617653,
+            "gaps": [
+              0.0003645961324864966,
+              -0.004579063122604476
+            ]
+          },
+          "path": [
+            "approach",
+            "align",
+            "grasp",
+            "lift",
+            "carry",
+            "place",
+            "retreat"
+          ]
+        }
+      ],
+      "selected": "top-0"
+    },
+    {
+      "t": 8.54528,
+      "event": "attempt",
+      "stage": "plan",
+      "number": 1,
+      "candidate": "top-0",
+      "score": 0.818402288910864
+    },
+    {
+      "t": 8.92235,
+      "event": "waypoint",
+      "stage": "approach",
+      "error_m": 1.1684351283761591e-05,
+      "edges": 1
+    },
+    {
+      "t": 9.03519,
+      "event": "waypoint",
+      "stage": "align",
+      "error_m": 0.000271075819009993,
+      "edges": 1
+    },
+    {
+      "t": 9.21264,
+      "event": "waypoint",
+      "stage": "grasp",
+      "error_m": 0.0002988217430853168,
+      "edges": 1
+    },
+    {
+      "t": 9.35263,
+      "event": "grip_check",
+      "stage": "close",
+      "force_n": [
+        19.890315283989896,
+        19.999312862624873
+      ],
+      "balance": 0.9945499338210427,
+      "drift_m": 0.0,
+      "openings_m": [
+        0.0325867019142334,
+        0.03260761132941494
+      ],
+      "stable": true
+    },
+    {
+      "t": 11.41506,
+      "event": "waypoint",
+      "stage": "lift",
+      "error_m": 0.0003229740404811254,
+      "edges": 1
+    },
+    {
+      "t": 11.41521,
+      "event": "grip_check",
+      "stage": "lift",
+      "force_n": [
+        19.89053933300308,
+        19.999476419273016
+      ],
+      "balance": 0.9945530030893731,
+      "drift_m": 1.3841638823309845e-05,
+      "openings_m": [
+        0.0325868651958769,
+        0.03260947120804573
+      ],
+      "stable": true
+    },
+    {
+      "t": 13.6577,
+      "event": "proximity_stop",
+      "stage": "carry",
+      "tick": 652,
+      "xyz": [
+        0.61882,
+        0.06635490000000002,
+        0.75316
+      ]
+    },
+    {
+      "t": 14.81661,
+      "event": "abort",
+      "stage": "carry",
+      "reason": "Moving obstacle inside 15 mm guard"
+    }
+  ],
+  "transitions": [
+    {
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "reward": -1.0,
+      "next_state": null,
+      "next_actions": [],
+      "terminal": true
+    }
+  ],
+  "status": "complete",
+  "target_correct": true,
+  "observations": 1,
+  "attempts": 1,
+  "retries": 0,
+  "camera_retries": 0,
+  "candidates": 1,
+  "rrt_calls": 0,
+  "rrt_connected": 0,
+  "planning_s": 1.5642208959993695,
+  "max_slip_m": 2.2586707136107797e-05,
+  "release_clearance_m": null,
+  "error_xy_m": null,
+  "stage": "carry",
+  "error": "Moving obstacle inside 15 mm guard",
+  "reward": -1.0,
+  "selected_mode": "top",
+  "decision_trace": [
+    "top"
+  ],
+  "push_recommended": false,
+  "push_started": false,
+  "push_contact": false,
+  "push_physical": false,
+  "push_verified": false,
+  "obstacle_contact": false,
+  "table_contact": false,
+  "arm_contact": false,
+  "payload_contact": false,
+  "rrt_executed": false,
+  "lifted": true,
+  "transported": false,
+  "released": false,
+  "on_table": false,
+  "placement_success": false,
+  "success": false,
+  "first_attempt_success": false,
+  "recovered_success": false,
+  "carry_cost_rad": 1.0633240275369567,
+  "fixture": {
+    "center": [
+      0.61882,
+      0.1576349,
+      0.75316
+    ],
+    "radius_m": 0.014,
+    "moving": true,
+    "settings": {
+      "pool": 1,
+      "side_budget": 42,
+      "rrt_iterations": 160,
+      "detours": 2,
+      "step_rad": 0.035,
+      "retries": 1,
+      "max_slip": 0.014,
+      "force_floor": 0.25,
+      "min_balance": 0.12,
+      "max_obs_retries": 1,
+      "min_opposition": 0.35,
+      "max_penetration": 0.008,
+      "image_log": true,
+      "record_gif": false,
+      "hand_clearance_m": 0.0,
+      "screening": "buffered",
+      "planner": "shortcut",
+      "rank_grasps": true,
+      "bottle_test": true,
+      "allow_push": true,
+      "rgb_sigma": 0.0,
+      "depth_sigma_mm": 0.0,
+      "shape_variant": false
+    }
+  },
+  "obstacles": [],
+  "seconds": 14.816695892000098,
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a"
+}

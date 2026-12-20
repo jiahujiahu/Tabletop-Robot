@@ -1,0 +1,4 @@
+policy,n,placed,success_pct,first_pass,retries,recovered,contact_flags,mean_attempts,mean_search_s,mean_candidates,mean_error_mm,perfect_seeds,seeds,lower95,upper95
+geometry,96,94,97.916667,94,0,0,0,1,6.988478,16.75,0.641623,11,12,0.64612,0.985135
+ml,96,94,97.916667,94,0,0,0,1,4.06687,10.5,0.6378,11,12,0.64612,0.985135
+rl,96,94,97.916667,94,0,0,0,1,5.517554,15.572917,0.678121,11,12,0.64612,0.985135

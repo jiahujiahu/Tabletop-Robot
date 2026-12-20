@@ -1,0 +1,472 @@
+{
+  "seed": 1076,
+  "trial": 1,
+  "name": "cup",
+  "layout": "single",
+  "x": 0.5065523474115488,
+  "y": -0.07629840731015947,
+  "yaw": 2.1537964734237933,
+  "camera": 1169620735,
+  "mass": 0.1,
+  "friction": 0.5,
+  "offset": 0.0,
+  "randomized": false,
+  "policy": "geometry",
+  "events": [
+    {
+      "t": 11.27042,
+      "event": "observation",
+      "stage": "detect",
+      "camera": 1169620735,
+      "confidence": 0.9160767197608948,
+      "score_iou": 0.9609241485595703,
+      "xy": [
+        0.5076378618384458,
+        -0.07879965824867015
+      ],
+      "gap_m": null,
+      "detections": 2
+    },
+    {
+      "t": 11.30918,
+      "event": "decision",
+      "stage": "plan",
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "scores": {
+        "top": 2.0,
+        "side": 1.0
+      },
+      "explore": false
+    },
+    {
+      "t": 11.78411,
+      "event": "rrt",
+      "stage": "plan",
+      "planner": "rrt",
+      "nodes": 11,
+      "rewires": 0,
+      "first_cost": 1.6987911204627273,
+      "cost": 1.6987911204627273,
+      "connected": true,
+      "index": 0
+    },
+    {
+      "t": 11.85927,
+      "event": "search",
+      "stage": "plan",
+      "mode": "top",
+      "stats": {
+        "rrt_calls": 1,
+        "rrt_connected": 1
+      },
+      "seconds": 0.5500122070002362,
+      "candidates": [
+        {
+          "id": "top-0",
+          "score": 0.5904833208523048,
+          "terms": {
+            "stability": 0.8309425721540807,
+            "clearance": 0.04748819377705063,
+            "placement": 1.0,
+            "economy": 0.4578362319370313,
+            "alignment": 0.6065306597126334
+          },
+          "preview": {
+            "width": 0.031,
+            "stability": 0.8309425721540807,
+            "opposition": 0.9999999999617653,
+            "gaps": [
+              0.0003645961324864966,
+              -0.004579063122604476
+            ]
+          },
+          "path": [
+            "approach",
+            "align",
+            "grasp",
+            "lift",
+            "carry",
+            "place",
+            "retreat"
+          ]
+        }
+      ],
+      "selected": "top-0"
+    },
+    {
+      "t": 11.85929,
+      "event": "attempt",
+      "stage": "plan",
+      "number": 1,
+      "candidate": "top-0",
+      "score": 0.5904833208523048
+    },
+    {
+      "t": 12.23482,
+      "event": "waypoint",
+      "stage": "approach",
+      "error_m": 1.1684351283761591e-05,
+      "edges": 1
+    },
+    {
+      "t": 12.35246,
+      "event": "waypoint",
+      "stage": "align",
+      "error_m": 0.000271075819009993,
+      "edges": 1
+    },
+    {
+      "t": 12.47029,
+      "event": "waypoint",
+      "stage": "grasp",
+      "error_m": 0.0002988217430853168,
+      "edges": 1
+    },
+    {
+      "t": 12.5538,
+      "event": "grip_check",
+      "stage": "close",
+      "force_n": [
+        19.890315283989896,
+        19.999312862624873
+      ],
+      "balance": 0.9945499338210427,
+      "drift_m": 0.0,
+      "openings_m": [
+        0.0325867019142334,
+        0.03260761132941494
+      ],
+      "stable": true
+    },
+    {
+      "t": 14.17307,
+      "event": "rrt",
+      "stage": "close",
+      "planner": "rrt",
+      "nodes": 11,
+      "rewires": 0,
+      "first_cost": 1.7001355091198707,
+      "cost": 1.7001355091198707,
+      "connected": true,
+      "index": 0
+    },
+    {
+      "t": 14.80053,
+      "event": "waypoint",
+      "stage": "lift",
+      "error_m": 0.0003229740404811254,
+      "edges": 1
+    },
+    {
+      "t": 14.80061,
+      "event": "grip_check",
+      "stage": "lift",
+      "force_n": [
+        19.89053933300308,
+        19.999476419273016
+      ],
+      "balance": 0.9945530030893731,
+      "drift_m": 1.3841638823309845e-05,
+      "openings_m": [
+        0.0325868651958769,
+        0.03260947120804573
+      ],
+      "stable": true
+    },
+    {
+      "t": 16.29801,
+      "event": "rrt",
+      "stage": "carry",
+      "planner": "rrt",
+      "nodes": 11,
+      "rewires": 0,
+      "first_cost": 1.7000385817417847,
+      "cost": 1.7000385817417847,
+      "connected": true,
+      "index": 0
+    },
+    {
+      "t": 22.8373,
+      "event": "waypoint",
+      "stage": "carry",
+      "error_m": 0.0024120456369417387,
+      "edges": 5
+    },
+    {
+      "t": 22.83743,
+      "event": "grip_check",
+      "stage": "carry",
+      "force_n": [
+        19.903163503885896,
+        18.55191621003034
+      ],
+      "balance": 0.9321089185851416,
+      "drift_m": 8.086402176570872e-05,
+      "openings_m": [
+        0.032626961395591014,
+        0.03263911165139449
+      ],
+      "stable": true
+    },
+    {
+      "t": 23.09804,
+      "event": "waypoint",
+      "stage": "place",
+      "error_m": 0.00015224843176663922,
+      "edges": 1
+    },
+    {
+      "t": 23.09821,
+      "event": "grip_check",
+      "stage": "place",
+      "force_n": [
+        19.90146462752326,
+        18.550011038941115
+      ],
+      "balance": 0.9320927572982183,
+      "drift_m": 0.00014681601372785094,
+      "openings_m": [
+        0.032627224787406144,
+        0.03264107115758504
+      ],
+      "stable": true
+    },
+    {
+      "t": 23.09824,
+      "event": "grip_check",
+      "stage": "release",
+      "force_n": [
+        19.90146462752326,
+        18.550011038941115
+      ],
+      "balance": 0.9320927572982183,
+      "drift_m": 0.00014681601372785094,
+      "openings_m": [
+        0.032627224787406144,
+        0.03264107115758504
+      ],
+      "stable": true
+    },
+    {
+      "t": 23.48204,
+      "event": "waypoint",
+      "stage": "retreat",
+      "error_m": 0.00017688263902713983,
+      "edges": 1
+    }
+  ],
+  "transitions": [
+    {
+      "state": "cup|0|open|0|0|side,top",
+      "action": "top",
+      "reward": 0.999,
+      "next_state": null,
+      "next_actions": [],
+      "terminal": true
+    }
+  ],
+  "status": "complete",
+  "target_correct": true,
+  "observations": 1,
+  "attempts": 1,
+  "retries": 0,
+  "camera_retries": 0,
+  "candidates": 1,
+  "rrt_calls": 3,
+  "rrt_connected": 3,
+  "planning_s": 1.8117778069999986,
+  "max_slip_m": 0.00019605309812535071,
+  "release_clearance_m": 0.010759237031732649,
+  "error_xy_m": 0.00042681155598744595,
+  "stage": "complete",
+  "error": "",
+  "reward": 0.999,
+  "selected_mode": "top",
+  "decision_trace": [
+    "top"
+  ],
+  "push_recommended": false,
+  "push_started": false,
+  "push_contact": false,
+  "push_physical": false,
+  "push_verified": false,
+  "obstacle_contact": false,
+  "table_contact": false,
+  "arm_contact": false,
+  "payload_contact": false,
+  "rrt_executed": true,
+  "lifted": true,
+  "transported": true,
+  "released": true,
+  "on_table": true,
+  "placement_success": true,
+  "success": true,
+  "first_attempt_success": true,
+  "recovered_success": false,
+  "carry_cost_rad": 1.7000798874335783,
+  "fixture": {
+    "center": [
+      0.61882,
+      -0.0023651,
+      0.75316
+    ],
+    "radius_m": 0.018,
+    "moving": false,
+    "settings": {
+      "pool": 1,
+      "side_budget": 42,
+      "rrt_iterations": 160,
+      "detours": 2,
+      "step_rad": 0.035,
+      "retries": 1,
+      "max_slip": 0.014,
+      "force_floor": 0.25,
+      "min_balance": 0.12,
+      "max_obs_retries": 1,
+      "min_opposition": 0.35,
+      "max_penetration": 0.008,
+      "image_log": true,
+      "record_gif": false,
+      "hand_clearance_m": 0.0,
+      "screening": "buffered",
+      "planner": "rrt",
+      "rank_grasps": true,
+      "bottle_test": true,
+      "allow_push": true,
+      "rgb_sigma": 0.0,
+      "depth_sigma_mm": 0.0,
+      "shape_variant": false
+    }
+  },
+  "obstacles": [],
+  "carry_waypoints": [
+    {
+      "commanded": [
+        0.0014005681102257778,
+        0.3499644948296924,
+        -0.06662401044838187,
+        -2.109936260876423,
+        0.02720163765470413,
+        2.45940376104316,
+        0.701306947748521
+      ],
+      "measured": [
+        0.0014005937221328482,
+        0.3499650218745537,
+        -0.0666817976145064,
+        -2.1099371746388162,
+        0.02721417366424916,
+        2.459403453162755,
+        0.7012956990075331
+      ],
+      "object_xyz": [
+        0.577703398849605,
+        -0.037430982971858415,
+        0.7508958503601694
+      ]
+    },
+    {
+      "commanded": [
+        -0.1960007704069835,
+        0.23227465356244753,
+        0.02115761592833823,
+        -2.0486331007058385,
+        0.07110613173752768,
+        2.4068350251154587,
+        0.8841375929920288
+      ],
+      "measured": [
+        -0.19600075125293026,
+        0.23227451549718847,
+        0.02109399439275109,
+        -2.0486328744729367,
+        0.07111596195288677,
+        2.406832490201966,
+        0.8841284740127869
+      ],
+      "object_xyz": [
+        0.6060713509770503,
+        -0.09934282969583319,
+        0.8419772818107457
+      ]
+    },
+    {
+      "commanded": [
+        -0.039730848365568255,
+        0.22279336677984543,
+        0.2088526982496175,
+        -1.9387999329851144,
+        0.18924342497520133,
+        2.4585874032595267,
+        1.0022998513906598
+      ],
+      "measured": [
+        -0.03973083839201997,
+        0.2227926426537168,
+        0.208818586646961,
+        -1.9387993274807405,
+        0.18924850520394595,
+        2.458583921360957,
+        1.0022959115455206
+      ],
+      "object_xyz": [
+        0.6564424749228195,
+        0.12715064513702073,
+        0.9137041741773625
+      ]
+    },
+    {
+      "commanded": [
+        0.04544965542690904,
+        0.4244482244647606,
+        0.10954851910592943,
+        -1.7698345218427887,
+        0.11475934117517353,
+        2.3630451189307484,
+        0.9649801092486134
+      ],
+      "measured": [
+        0.0454496635572654,
+        0.4244474103199829,
+        0.10951903127802379,
+        -1.76983767322598,
+        0.1147708698319296,
+        2.363041515558323,
+        0.9649729313456047
+      ],
+      "object_xyz": [
+        0.6814515948463278,
+        0.11778264762071995,
+        0.8456989269112789
+      ]
+    },
+    {
+      "commanded": [
+        0.157259336692668,
+        0.6891445382876143,
+        -0.02080018892077946,
+        -1.5480470479064137,
+        0.01699000079486131,
+        2.2376343514125288,
+        0.9159934481226314
+      ],
+      "measured": [
+        0.1572593363010998,
+        0.6891432680038845,
+        -0.020830377688379517,
+        -1.5480662824850169,
+        0.017014065809172495,
+        2.2376324316639153,
+        0.9159818740026688
+      ],
+      "object_xyz": [
+        0.6976221864440713,
+        0.0993197896300588,
+        0.7471282217189781
+      ]
+    }
+  ],
+  "seconds": 24.08501732700006,
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a"
+}

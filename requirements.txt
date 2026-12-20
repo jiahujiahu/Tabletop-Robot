@@ -1,4 +1,4 @@
--r v4/requirements.txt
+-r tabletop/requirements.txt
 
 # Notebook and analysis scripts
 jupyter

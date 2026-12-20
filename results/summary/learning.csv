@@ -1,0 +1,4 @@
+learning_seed,early_placed,early_candidates,training_episodes,training_placed,n,placed,success_pct,first_pass,retries,recovered,contact_flags,mean_attempts,mean_search_s,mean_candidates,mean_error_mm
+11,8,23.125,16,14,8,8,100.0,8,0,0,0,1,3.312835,15.125,0.387954
+29,7,22.125,16,14,8,7,87.5,7,0,0,0,1,4.046395,15.25,0.355127
+47,6,14.25,16,14,8,6,75.0,6,0,0,0,1,3.480047,10.75,0.378029

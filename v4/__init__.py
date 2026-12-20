@@ -1,3 +1,1 @@
-"""MIE1075 Tabletop-Robot V4. See README.md for simulation commands."""
-
-__version__ = "4.1.0"
+"""Compatibility entry points for commands in the original project report."""
