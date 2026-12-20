@@ -7,7 +7,7 @@ from pathlib import Path
 from .config import MODELS, ROOT
 from .experiments import digest
 from .policy import QTable
-from .records import analyze
+from .records import read_run, summaries, tables
 
 EVIDENCE = Path(__file__).resolve().parent / "evidence"
 
@@ -77,13 +77,20 @@ def reproduce_q(directory, model):
 
 def main():
     changes = check_installation()
-    print(
-        "Base files and YOLO weights:",
-        ("changed files " + str(changes)) if changes else "matched",
-    )
+    if changes:
+        raise ValueError("Base file or checkpoint mismatch: " + ", ".join(changes))
+    print("Base files and YOLO weights match.")
     trial_dir = EVIDENCE / "benchmark"
     train_dir = EVIDENCE / "training"
-    for d in ("development", "training", "recheck_boxes", "recheck_bottles", "demo"):
+    for d in (
+        "development",
+        "training",
+        "recheck_boxes",
+        "recheck_bottles",
+        "demo",
+        "clearance_box",
+        "clearance_bottle",
+    ):
         check_exports(EVIDENCE / d)
     summary = check_exports(trial_dir)
     meta = json.loads((trial_dir / "manifest.json").read_text(encoding="utf8"))
@@ -114,17 +121,24 @@ def main():
 
 
 def check_exports(directory):
-    """Check aggregate tables against the full per-episode logs, including any failures."""
-    summary = analyze(directory)
-    with (directory / "summary.csv").open(encoding="utf8", newline="") as stream:
-        saved = list(csv.DictReader(stream))
-    formatted = [
-        {k: "" if v is None else str(v) for k, v in row.items()} for row in summary
-    ]
-    if formatted != saved:
-        raise ValueError(f"Stale summary in {directory}")
+    """Rebuild every table in memory. Compare headers, values and row order."""
+    rows, meta = read_run(directory)
+    summary = list(summaries(rows))
+    for filename, table in tables(rows, meta, summary):
+        path = directory / filename
+        with path.open(encoding="utf8", newline="") as stream:
+            actual = list(csv.reader(stream))
+        keys = list(table[0])
+        expected = [keys] + [
+            ["" if r[k] is None else str(r[k]) for k in keys] for r in table
+        ]
+        if actual != expected:
+            raise ValueError(f"Table differs from episode log: {path}")
     return summary
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, KeyError) as exc:
+        raise SystemExit(f"Verification failed: {exc}") from exc

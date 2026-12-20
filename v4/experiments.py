@@ -7,6 +7,7 @@ from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
 
+from . import __version__
 from .config import MODELS, ROOT
 from .learn import save
 from .policy import Policy
@@ -54,7 +55,7 @@ def batch(
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
     meta = dict(
-        version="4.0.0",
+        version=__version__,
         training=train,
         seed=seed,
         settings=asdict(settings),
@@ -67,6 +68,9 @@ def batch(
         },
         python=platform.python_version(),
         model_sha256={},
+        source_sha256={
+            f.name: digest(f) for f in sorted(Path(__file__).parent.glob("*.py"))
+        },
         dependencies={
             p.name: digest(p)
             for p in ROOT.glob("mie1075*.py")
@@ -98,7 +102,7 @@ def batch(
                     policy.epsilon = 0.35 - 0.30 * i / max(1, len(scenes) - 1)
                 images = (
                     out / "images" / f"{c.uid}_{policy.kind}"
-                    if settings.image_log
+                    if settings.image_log or settings.record_gif
                     else None
                 )
                 record = run(c, settings, detector, policy, images)

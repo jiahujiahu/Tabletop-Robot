@@ -1,6 +1,6 @@
 # V4 simulation results
 
-## Final paired evaluation
+## Final paired evaluation (4.0.0)
 
 We tested the frozen controllers on seeds **5101–5106**, with one draw per class and seed. Each policy saw the same 48 task conditions and six additional direct-only controls. The dataset has **162 records** across three policies. Reusing poses across layouts and across controllers creates matched comparisons. It does not give 162 independent trials.
 
@@ -66,4 +66,17 @@ All evidence uses a simulated Panda with known shapes, RGB-D localization, a fix
 
 The baseline files correspond to [Tabletop-Robot commit afb309f](https://github.com/jiahujiahu/Tabletop-Robot/tree/afb309fda8976216c269c5a79dbe92992b9315e7). The manifest records runtime versions and SHA-256 hashes. The measured runs used Linux, Python 3.11.18, NumPy 2.4.6, PyBullet 3.2.7, Torch 2.14.1+cpu, Ultralytics 8.4.224 and Pillow 13.0.0. Scikit-learn 1.9.1 fitted the forest. Package versions, device choice and floating-point differences can affect replay. Benchmark shards ran concurrently, so wall times are diagnostic only.
 
-The combined validation command `V4_PHYSICS=1 python -m pytest -q v4/tests test_mie1075_adaptive_v3.py` passed **44 tests** locally. These comprise 20 algorithm and evidence checks, 11 V4 physics tests and 13 existing V3 tests. Two recovery tests intentionally inject a closure rejection. The independent benchmark does not inject failures. The supplied notebook's default cells ran in a local in-process Jupyter kernel. Google Colab and a physical robot have not been tested with this release.
+For version 4.0.0, the combined validation command `V4_PHYSICS=1 python -m pytest -q v4/tests test_mie1075_adaptive_v3.py` passed **44 tests** locally. These comprise 20 algorithm and evidence checks, 11 V4 physics tests and 13 existing V3 tests. Two recovery tests intentionally inject a closure rejection. The independent benchmark does not inject failures. The supplied notebook's default cells ran in a local in-process Jupyter kernel. Google Colab and a physical robot have not been tested with this release.
+
+## Hand clearance checks
+
+In version 4.1.0 we revisited two scenes where the palm had contacted the target. We added 3 mm of clearance between the target and non-finger links during path checks. The Q controller placed the box on its first attempt. All three controllers placed the bottle after a retry. The forest had already solved that bottle scene in the original benchmark.
+
+These four runs used known cases. They show that a small margin can help in these scenes. Estimating a new success rate would require fresh test seeds.
+
+```bash
+python -m v4 benchmark --objects box --layouts single --policies rl --seeds 5104 --randomize --hand-clearance-mm 3
+python -m v4 benchmark --objects bottle --layouts multi --policies ml geometry rl --seeds 5106 --randomize --hand-clearance-mm 3
+```
+
+[Box trial](evidence/clearance_box/trials.csv) · [Bottle trials](evidence/clearance_bottle/trials.csv)

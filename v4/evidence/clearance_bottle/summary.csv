@@ -1,0 +1,7 @@
+policy,layout,n,successes,success_pct,first_pass,retries,recovered,push_started,push_verified,obstacle_contacts,table_contacts,arm_contacts,payload_contacts,rrt_connected,rrt_calls,rrt_executed,mean_success_xy_mm,mean_candidates,mean_seconds
+geometry,multi,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,158,19.37
+geometry,tasks,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,158,19.37
+ml,multi,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,108,21.301
+ml,tasks,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,108,21.301
+rl,multi,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,158,18.668
+rl,tasks,1,1,100.0,0,1,1,0,0,0,0,0,0,0,2,0,4.11,158,18.668

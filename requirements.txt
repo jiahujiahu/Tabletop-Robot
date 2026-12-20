@@ -1,7 +1,7 @@
-# General dependencies; not a cross-platform lockfile.
-# See README.md for platform-specific setup and the known macOS inference crash.
-numpy
-Pillow
-pybullet
-ultralytics
+-r v4/requirements.txt
+
+# Notebook and analysis scripts
 jupyter
+pandas>=2,<4
+matplotlib>=3.8,<4
+joblib>=1.3,<2

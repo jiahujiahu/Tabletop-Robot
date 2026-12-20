@@ -6,7 +6,7 @@ from time import perf_counter
 
 import numpy as np
 
-from .config import CLEARANCE, LIFT, RELEASE
+from .config import CLEARANCE, FINGERS, LIFT, RELEASE
 from .grip import preview
 from .rrtstar import length, search
 from .world import p, relative_pose, snapshot, v
@@ -118,8 +118,10 @@ class Planner:
             for c in p.getClosestPoints(w.robot, w.table, buffer)
         ):
             return False
-        hits = p.getClosestPoints(w.robot, w.body, 0.0)
-        if any(contact == "none" or c[3] not in (9, 10) for c in hits):
+        # A near miss at the palm can become a contact under motor tracking.
+        # Keep the extra margin off the fingertips during intentional contact.
+        hits = p.getClosestPoints(w.robot, w.body, w.cfg.hand_clearance_m)
+        if any(c[3] not in FINGERS or (contact == "none" and c[8] <= 0) for c in hits):
             return False
         if relative is not None and p.getClosestPoints(
             w.body, w.table, -0.001 if contact == "liftoff" else CLEARANCE

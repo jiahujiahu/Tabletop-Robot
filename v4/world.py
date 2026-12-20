@@ -57,6 +57,7 @@ class World:
         self.images = images
         self.obstacles = []
         self.other_names = []
+        self.replay = None
         self.t0 = perf_counter()
         self.stage = "scene"
         self.view_index = 0
@@ -111,6 +112,18 @@ class World:
                     targetPosition=float(a),
                     force=200,
                 )
+            if self.cfg.record_gif:
+                from .recording import Replay
+
+                if not self.images:
+                    raise ValueError("Recording requires an image directory")
+                self.replay = Replay(
+                    self.images,
+                    c,
+                    (*v.base.DEST_XY, v.base.SUCCESS_TOLERANCE),
+                    v.TABLE_Z,
+                )
+                self.replay.capture("start", 650)
             return self
         except BaseException:
             if p.isConnected():
@@ -121,6 +134,8 @@ class World:
         try:
             if self.images and p.isConnected():
                 self.capture("final")
+                if self.replay:
+                    self.replay.finish("stopped" if exc[0] else self.stage)
         finally:
             if p.isConnected():
                 p.disconnect()
@@ -214,6 +229,8 @@ class World:
         for i in range(n):
             p.stepSimulation()
             self.monitor()
+            if self.replay:
+                self.replay.tick(self.stage)
             if self.check_hold and i % 10 == 9:
                 self.check_hold()
 

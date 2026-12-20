@@ -12,7 +12,7 @@ The four images show one saved ML demo with seed 1076. The independent benchmark
 
 ## Run from the repository root
 
-Place the entire `v4/` directory beside `mie1075_adaptive_manipulation_v2.py` in [Tabletop-Robot](https://github.com/jiahujiahu/Tabletop-Robot). All earlier entry points stay available. The full run archive already contains the required base files. V4 was tested on Linux with Python 3.11, PyBullet DIRECT and CPU inference. Use a fresh environment.
+Run the commands below from the directory containing both `v4/` and `mie1075_adaptive_manipulation_v2.py`. We tested on Linux with Python 3.11, PyBullet DIRECT and CPU inference.
 
 ```bash
 python3.11 -m venv .venv
@@ -22,7 +22,15 @@ python -m v4.verify
 python -m v4 demo --images
 ```
 
-For Colab, open [the notebook](MIE1075_V4.ipynb). Before the new directory is available on GitHub, set `USE_RUN_ZIP = True` in a fresh runtime and supply the full run archive. After the commit, the notebook can clone the repository. Existing macOS installations may have the YOLO initialization problem described in the base repository. The Linux tests do not establish Mac compatibility.
+Open [the notebook](MIE1075_V4.ipynb) for Colab or local Jupyter. For Colab, upload the full submission ZIP when prompted. Earlier macOS environments had problems initializing YOLO. Use Linux if inference crashes.
+
+Add `--gif` to record a demo and `--trial N` to select the Nth draw for a seed, starting at 1. To repeat the bottle clearance check with a replay, run
+
+```bash
+python -m v4 demo --object bottle --layout multi --policy rl --seed 5106 --trial 1 --randomize --hand-clearance-mm 3 --gif
+```
+
+The extra clearance applies to non-finger links near the target during planning. It defaults to zero. Larger values can rule out feasible grasps. The runtime contact checks stay active.
 
 The demo loads `mie1075_results/detect/weights/best.pt` by default. Use `--weights PATH` on simulation commands for another trusted detector. The default policy reads the supplied forest, so running a demo needs no training. Every new run writes into a fresh folder under `outputs/v4/` unless `--out` specifies a new location.
 

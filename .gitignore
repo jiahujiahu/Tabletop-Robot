@@ -24,3 +24,7 @@ outputs/
 mie1075_demo.gif
 debug_results.csv
 reproduced_results.csv
+
+.pytest_cache/
+.ruff_cache/
+.coverage

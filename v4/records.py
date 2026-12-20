@@ -3,6 +3,7 @@
 import csv
 import json
 from collections import defaultdict
+from math import isfinite
 from pathlib import Path
 from statistics import mean
 
@@ -62,6 +63,30 @@ def verify(rows, meta):
             )
         ):
             raise ValueError(f"Incomplete trial {k}")
+        if any(
+            type(r[field]) is not int or r[field] < 0
+            for field in ("attempts", "observations", "retries")
+        ):
+            raise ValueError(f"Invalid trial counters {k}")
+        if r["attempts"] > r["retries"] + 1 or r["retries"] > r["attempts"]:
+            raise ValueError(f"Inconsistent attempt count {k}")
+        if (
+            r["push_contact"]
+            and not r["push_started"]
+            or r["push_physical"]
+            and not r["push_contact"]
+        ):
+            raise ValueError(f"Inconsistent push sequence {k}")
+        if r["placement_success"] and (
+            type(r["error_xy_m"]) not in (float, int)
+            or not isfinite(r["error_xy_m"])
+            or not 0 <= r["error_xy_m"] < 0.04
+            or not r["on_table"]
+            or not r["released"]
+        ):
+            raise ValueError(f"Invalid placement {k}")
+        if r["success"] and r["stage"] != "complete":
+            raise ValueError(f"Success at unfinished stage {k}")
         if r["push_verified"] and not all(
             r[f] for f in ("push_started", "push_physical", "push_contact")
         ):
@@ -140,36 +165,46 @@ def summaries(rows):
         )
 
 
-def analyze(directory, export=False):
+def read_run(directory):
     d = Path(directory)
     meta = json.loads((d / "manifest.json").read_text(encoding="utf8"))
     with (d / "episodes.jsonl").open(encoding="utf8") as f:
         rows = [json.loads(line) for line in f]
     verify(rows, meta)
+    return rows, meta
+
+
+def analyze(directory, export=False):
+    d = Path(directory)
+    rows, meta = read_run(d)
     summary = list(summaries(rows))
     if export:
-        flat = []
-        for r in rows:
-            z = {
-                k: v
-                for k, v in r.items()
-                if k not in ("events", "transitions", "obstacles", "decision_trace")
-            }
-            z["actions"] = " > ".join(r["decision_trace"])
-            flat.append(z)
-        dump_csv(d / "trials.csv", flat)
-        dump_csv(d / "summary.csv", summary)
-        if len(meta["policies"]) > 1:
-            paired = {}
-            for r in rows:
-                a = paired.setdefault(
-                    key(r), {k: r[k] for k in ("seed", "trial", "name", "layout")}
-                )
-                a[r["policy"]] = (
-                    "PASS" if r["success"] else r["stage"] + " / " + r["error"]
-                )
-            dump_csv(d / "paired.csv", list(paired.values()))
+        for filename, table in tables(rows, meta, summary):
+            dump_csv(d / filename, table)
     return summary
+
+
+def tables(rows, meta, summary):
+    """Generate the same tables for both export and verification."""
+    flat = []
+    for r in rows:
+        z = {
+            k: v
+            for k, v in r.items()
+            if k not in ("events", "transitions", "obstacles", "decision_trace")
+        }
+        z["actions"] = " > ".join(r["decision_trace"])
+        flat.append(z)
+    yield "trials.csv", flat
+    yield "summary.csv", summary
+    if len(meta["policies"]) > 1:
+        paired = {}
+        for r in rows:
+            a = paired.setdefault(
+                key(r), {k: r[k] for k in ("seed", "trial", "name", "layout")}
+            )
+            a[r["policy"]] = "PASS" if r["success"] else r["stage"] + " / " + r["error"]
+        yield "paired.csv", list(paired.values())
 
 
 def combine(directories, out):
@@ -192,6 +227,9 @@ def combine(directories, out):
                 "python",
             )
         }
+        # Older manifests have no source hashes. Never mix those with a hashed run.
+        if "source_sha256" in meta:
+            common["source_sha256"] = meta["source_sha256"]
         if shared is not None and common != shared:
             raise ValueError(
                 "Cannot combine different settings, versions or checkpoints"

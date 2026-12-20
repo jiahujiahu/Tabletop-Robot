@@ -27,6 +27,12 @@ def parser():
             default=3,
             help="Number of feasible plans to score per mode",
         )
+        s.add_argument(
+            "--hand-clearance-mm",
+            type=float,
+            default=0.0,
+            help="Extra space between the target and non-finger links (0–20 mm)",
+        )
         s.add_argument("--side-budget", type=int, default=42)
         s.add_argument(
             "--screening",
@@ -54,6 +60,17 @@ def parser():
             help="Save simulated RGB frames and detection boxes",
         )
         if name == "demo":
+            s.add_argument(
+                "--gif",
+                action="store_true",
+                help="Save an accelerated replay from the simulation",
+            )
+            s.add_argument(
+                "--trial",
+                type=int,
+                default=1,
+                help="One-based draw within a seed (1–1000)",
+            )
             s.add_argument("--object", choices=OBJECTS, default="bottle")
             s.add_argument("--layout", choices=LAYOUTS, default="multi")
             s.add_argument("--seed", type=int, default=1076)
@@ -130,7 +147,13 @@ def main():
         if out.exists():
             p.error(f"{out} already exists. Set --out to a new directory.")
         if a.command == "demo":
-            scenes = cases([a.seed], 1, [a.object], [a.layout], a.randomize)
+            scenes = (
+                scene
+                for scene in cases(
+                    [a.seed], a.trial, [a.object], [a.layout], a.randomize
+                )
+                if scene.trial == a.trial
+            )
             kinds = [a.policy]
         else:
             scenes = cases(a.seeds, a.trials, a.objects, a.layouts, a.randomize)
@@ -144,11 +167,19 @@ def main():
                 rrt_iterations=a.rrt_iterations,
                 retries=a.retries,
                 image_log=a.images,
+                record_gif=getattr(a, "gif", False),
+                hand_clearance_m=a.hand_clearance_mm / 1000,
                 screening=a.screening,
             )
             scenes = list(scenes)
         except ValueError as exc:
             p.error(str(exc))
+        if len(kinds) != len(set(kinds)):
+            p.error("Specify each policy only once")
+        if a.model and (len(kinds) != 1 or kinds[0] == "geometry"):
+            p.error("--model requires a single policy (ml or rl)")
+        if getattr(a, "learning_seed", 0) < 0:
+            p.error("--learning-seed must be nonnegative")
         print(f"Run directory: {out}", flush=True)
         summary = batch(
             out,
@@ -156,10 +187,10 @@ def main():
             cfg,
             kinds,
             a.weights,
-            a.command == "train-rl",
-            getattr(a, "learning_seed", 2026),
-            a.model,
-            getattr(a, "replay", 6),
+            train=a.command == "train-rl",
+            seed=getattr(a, "learning_seed", 2026),
+            model_file=a.model,
+            replay=getattr(a, "replay", 6),
         )
     if a.command == "demo":
         return
@@ -173,4 +204,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"v4: {exc}") from exc

@@ -1,0 +1,82 @@
+{
+  "version": "4.1.0",
+  "training": false,
+  "seed": 2026,
+  "settings": {
+    "pool": 3,
+    "side_budget": 42,
+    "rrt_iterations": 90,
+    "detours": 2,
+    "step_rad": 0.035,
+    "retries": 1,
+    "max_slip": 0.014,
+    "force_floor": 0.25,
+    "min_balance": 0.12,
+    "max_obs_retries": 1,
+    "min_opposition": 0.35,
+    "max_penetration": 0.008,
+    "image_log": false,
+    "record_gif": false,
+    "hand_clearance_m": 0.003,
+    "screening": "buffered"
+  },
+  "policies": [
+    "rl"
+  ],
+  "cases": [
+    {
+      "seed": 5104,
+      "trial": 1,
+      "name": "box",
+      "layout": "single",
+      "x": 0.47909154474082233,
+      "y": -0.055446556824172294,
+      "yaw": -0.4416059563782708,
+      "camera": 182301032,
+      "mass": 0.12682022975032256,
+      "friction": 0.47774003005439664,
+      "offset": 0.0,
+      "randomized": true
+    }
+  ],
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a",
+  "packages": {
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "ultralytics": "8.4.224",
+    "pybullet": "3.2.7",
+    "Pillow": "13.0.0"
+  },
+  "python": "3.11.18",
+  "model_sha256": {
+    "rl": "7364ceea2becccb536b730976b661de914700bb6b0218e21bc0bb6150a2783a6"
+  },
+  "source_sha256": {
+    "__init__.py": "f71b7dfba4aaa4a9adc009d15191aeaa8c15eb9c64ccd564adfc27402aec7aac",
+    "__main__.py": "a4d9902759de4d1d9d72dd533beec4d8604d33cdbcfb517086266a799a78c2ab",
+    "config.py": "d4ecc28d04cb74022c2de3d5f488fb7ed8b159b03f8c8e6b60eb8526e73d4b39",
+    "detour.py": "5d5d47dda806d6a048c7e3321c9b0771ba61923b5ce6a839e6c15ca923286378",
+    "episode.py": "1279330bfd078053c0167087e50b4c0b4de8d825835aa56c37aee6240a57b1ae",
+    "execution.py": "bef5844ac14189a4b3df8c560fadc10dcf0dba80468d78f285be3f2147dc13b0",
+    "experiments.py": "bf4c961cc88375b4fbd09431323e962fc25fbef02d36f5bd01c230cf6d5acbe0",
+    "grip.py": "a290575a9792a9188e6215faa97d6213ac63f06d130817a8164788c801e2ada6",
+    "learn.py": "d7cd694e45374d01053b90d2fca369d3d3d036510410b4ec24fcb8f0f2113c82",
+    "planning.py": "7be128a559928c2e9a4d9038768570e72c07777423d1df5bb6df0a43fcb33d42",
+    "policy.py": "99c7990b08e6da3e629c4ca5f943c7d845d0a87006d7c5df986986cc23a957ce",
+    "recording.py": "29bf470244b2766a10242d22454b63fbb1bf932977241c634610db94ab57eb4b",
+    "records.py": "c72ce1783033a911a152f1cdcbe9e580d24034e7eb87b18cd209023da8e9ffc3",
+    "rrtstar.py": "b748da0bdd12125ba9d0f8a6a8c3432d3071b2d7fed624ce31676a792e5417d5",
+    "verify.py": "b41b29537fe9051938af3854876453bcaf2f0155523e5a22890dfd05b991528d",
+    "world.py": "13ea5e40fa0a66c76b510326036beb81fe318abc89590e04ac9dcfd651c70810"
+  },
+  "dependencies": {
+    "mie1075_make_dataset.py": "baf14417188954fcf183ce79fbd1bbdce5671108767310a3fa220a1dc2f1aaad",
+    "mie1075_extended_trials.py": "7b109a21fa96c3dcc9bc60a908e571287d66ae7b3faefb5b60fc6568c6ab830a",
+    "mie1075_perception_push.py": "84e58a46f285bd25555aaf48dabd6add0eb8b8361ca02e737726dcd96ccfbfc6",
+    "mie1075_batch_trials.py": "6395adf0a1d3e0ad091c532462ba5546a4663574537662103126e3b0e3cc4df6",
+    "mie1075_adaptive_manipulation_v2.py": "09b1b7cf7d346778d0886cba5fc00110f555fb9e748e7c5746530c963513c452"
+  },
+  "training_seed_overlap": {
+    "rl": []
+  }
+}

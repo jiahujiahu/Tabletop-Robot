@@ -190,3 +190,23 @@ def test_rrt_star_motor_transfer(model, tmp_path):
     assert len(result["carry_waypoints"]) > 1
     assert all(len(w["measured"]) == 7 for w in result["carry_waypoints"])
     assert not result["obstacle_contact"]
+
+
+def test_bottle_replay(model, tmp_path):
+    from PIL import Image
+
+    frames = tmp_path / "frames"
+    result = run(
+        one("bottle", "multi"), Settings(record_gif=True), model, Policy("ml"), frames
+    )
+    assert result["success"] and result["error_xy_m"] < 0.002
+    with Image.open(frames / "replay.gif") as gif:
+        assert gif.n_frames > 5
+        gif.seek(gif.n_frames - 1)
+        gif.load()
+
+
+def test_hand_clearance_avoids_box_contact(model):
+    case = next(cases([5104], 1, ["box"], ["single"], randomized=True))
+    result = run(case, Settings(hand_clearance_m=0.003), model, Policy("rl"))
+    assert result["success"] and not result["obstacle_contact"]

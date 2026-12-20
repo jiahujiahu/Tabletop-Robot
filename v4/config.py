@@ -35,9 +35,13 @@ class Settings:
     min_opposition: float = 0.35
     max_penetration: float = 0.008
     image_log: bool = False
+    record_gif: bool = False
+    hand_clearance_m: float = 0.0
     screening: str = "buffered"
 
     def __post_init__(self):
+        if not 0 <= self.hand_clearance_m <= 0.02:
+            raise ValueError("--hand-clearance-mm must be between 0 and 20")
         if self.screening not in ("initial", "buffered"):
             raise ValueError("Unknown kinematic screening profile")
         if not (1 <= self.pool <= 12 and 1 <= self.side_budget <= 180):
