@@ -1,0 +1,55 @@
+seed,trial,name,layout,geometry,ml,rl
+4101,1,bottle,multi,PASS,PASS,PASS
+4101,1,bottle,single,PASS,PASS,PASS
+4101,1,box,blocked,PASS,PASS,PASS
+4101,1,box,clear,PASS,PASS,PASS
+4101,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4101,1,box,multi,PASS,PASS,PASS
+4101,1,box,single,PASS,PASS,align / Forbidden contact: robot / table
+4101,1,cup,multi,PASS,PASS,PASS
+4101,1,cup,single,PASS,PASS,PASS
+4102,1,bottle,multi,PASS,PASS,PASS
+4102,1,bottle,single,PASS,PASS,PASS
+4102,1,box,blocked,PASS,PASS,PASS
+4102,1,box,clear,PASS,PASS,PASS
+4102,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4102,1,box,multi,PASS,PASS,PASS
+4102,1,box,single,PASS,PASS,align / Forbidden contact: robot / table
+4102,1,cup,multi,PASS,PASS,PASS
+4102,1,cup,single,PASS,PASS,PASS
+4103,1,bottle,multi,PASS,PASS,PASS
+4103,1,bottle,single,PASS,PASS,PASS
+4103,1,box,blocked,PASS,PASS,PASS
+4103,1,box,clear,PASS,PASS,PASS
+4103,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4103,1,box,multi,PASS,PASS,PASS
+4103,1,box,single,PASS,PASS,PASS
+4103,1,cup,multi,PASS,PASS,PASS
+4103,1,cup,single,PASS,PASS,PASS
+4104,1,bottle,multi,PASS,PASS,PASS
+4104,1,bottle,single,PASS,PASS,PASS
+4104,1,box,blocked,PASS,PASS,PASS
+4104,1,box,clear,PASS,PASS,PASS
+4104,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4104,1,box,multi,PASS,PASS,PASS
+4104,1,box,single,PASS,PASS,align / Forbidden contact: robot / table
+4104,1,cup,multi,PASS,PASS,PASS
+4104,1,cup,single,PASS,PASS,PASS
+4105,1,bottle,multi,plan / No permitted action or screened grasp remains,plan / No permitted action or screened grasp remains,plan / No permitted action or screened grasp remains
+4105,1,bottle,single,PASS,PASS,PASS
+4105,1,box,blocked,PASS,PASS,PASS
+4105,1,box,clear,PASS,PASS,PASS
+4105,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4105,1,box,multi,PASS,PASS,PASS
+4105,1,box,single,PASS,PASS,PASS
+4105,1,cup,multi,PASS,PASS,PASS
+4105,1,cup,single,PASS,PASS,PASS
+4106,1,bottle,multi,plan / No permitted action or screened grasp remains,plan / No permitted action or screened grasp remains,plan / No permitted action or screened grasp remains
+4106,1,bottle,single,PASS,PASS,PASS
+4106,1,box,blocked,PASS,PASS,PASS
+4106,1,box,clear,PASS,PASS,PASS
+4106,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+4106,1,box,multi,PASS,PASS,PASS
+4106,1,box,single,PASS,PASS,PASS
+4106,1,cup,multi,PASS,PASS,PASS
+4106,1,cup,single,PASS,PASS,PASS

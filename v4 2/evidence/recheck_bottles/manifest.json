@@ -1,0 +1,76 @@
+{
+  "version": "4.0.0",
+  "training": false,
+  "seed": 2026,
+  "settings": {
+    "pool": 3,
+    "side_budget": 42,
+    "rrt_iterations": 90,
+    "detours": 2,
+    "step_rad": 0.035,
+    "retries": 1,
+    "max_slip": 0.014,
+    "force_floor": 0.25,
+    "min_balance": 0.12,
+    "max_obs_retries": 1,
+    "min_opposition": 0.35,
+    "max_penetration": 0.008,
+    "image_log": false,
+    "screening": "buffered"
+  },
+  "policies": [
+    "ml"
+  ],
+  "cases": [
+    {
+      "seed": 4105,
+      "trial": 1,
+      "name": "bottle",
+      "layout": "multi",
+      "x": 0.5441589916083092,
+      "y": -0.06520939739616398,
+      "yaw": 0.6593269227900249,
+      "camera": 1179570165,
+      "mass": 0.0870446997720082,
+      "friction": 0.5287342559744703,
+      "offset": 0.0,
+      "randomized": true
+    },
+    {
+      "seed": 4106,
+      "trial": 1,
+      "name": "bottle",
+      "layout": "multi",
+      "x": 0.4974428220685778,
+      "y": -0.08515180031572267,
+      "yaw": -0.2931322848435536,
+      "camera": 153297733,
+      "mass": 0.12712138056477176,
+      "friction": 0.4878048952853528,
+      "offset": 0.0,
+      "randomized": true
+    }
+  ],
+  "weights_sha256": "b3b3fec60ed49fbbe38835ae8d78b8abdb2f1509a0775c358191a1711470089a",
+  "packages": {
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "ultralytics": "8.4.224",
+    "pybullet": "3.2.7",
+    "Pillow": "13.0.0"
+  },
+  "python": "3.11.18",
+  "model_sha256": {
+    "ml": "b9c96afd872471e9775b998734ab2ba86fdd5d24c8ca742f77a09f62acb8129f"
+  },
+  "dependencies": {
+    "mie1075_make_dataset.py": "baf14417188954fcf183ce79fbd1bbdce5671108767310a3fa220a1dc2f1aaad",
+    "mie1075_extended_trials.py": "7b109a21fa96c3dcc9bc60a908e571287d66ae7b3faefb5b60fc6568c6ab830a",
+    "mie1075_perception_push.py": "84e58a46f285bd25555aaf48dabd6add0eb8b8361ca02e737726dcd96ccfbfc6",
+    "mie1075_batch_trials.py": "6395adf0a1d3e0ad091c532462ba5546a4663574537662103126e3b0e3cc4df6",
+    "mie1075_adaptive_manipulation_v2.py": "09b1b7cf7d346778d0886cba5fc00110f555fb9e748e7c5746530c963513c452"
+  },
+  "training_seed_overlap": {
+    "ml": []
+  }
+}

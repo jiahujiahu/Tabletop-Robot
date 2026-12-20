@@ -1,0 +1,55 @@
+seed,trial,name,layout,geometry,ml,rl
+5101,1,bottle,multi,PASS,PASS,PASS
+5101,1,bottle,single,PASS,PASS,PASS
+5101,1,box,blocked,PASS,PASS,PASS
+5101,1,box,clear,PASS,PASS,PASS
+5101,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5101,1,box,multi,PASS,PASS,PASS
+5101,1,box,single,PASS,PASS,PASS
+5101,1,cup,multi,PASS,PASS,PASS
+5101,1,cup,single,PASS,PASS,PASS
+5102,1,bottle,multi,PASS,PASS,PASS
+5102,1,bottle,single,PASS,PASS,PASS
+5102,1,box,blocked,PASS,PASS,PASS
+5102,1,box,clear,PASS,PASS,PASS
+5102,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5102,1,box,multi,PASS,PASS,PASS
+5102,1,box,single,PASS,PASS,PASS
+5102,1,cup,multi,PASS,PASS,PASS
+5102,1,cup,single,PASS,PASS,PASS
+5103,1,bottle,multi,PASS,PASS,PASS
+5103,1,bottle,single,PASS,PASS,PASS
+5103,1,box,blocked,PASS,PASS,PASS
+5103,1,box,clear,PASS,PASS,PASS
+5103,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5103,1,box,multi,PASS,PASS,PASS
+5103,1,box,single,PASS,PASS,PASS
+5103,1,cup,multi,PASS,PASS,PASS
+5103,1,cup,single,PASS,PASS,PASS
+5104,1,bottle,multi,PASS,PASS,PASS
+5104,1,bottle,single,PASS,PASS,PASS
+5104,1,box,blocked,PASS,PASS,PASS
+5104,1,box,clear,PASS,PASS,PASS
+5104,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5104,1,box,multi,PASS,PASS,PASS
+5104,1,box,single,PASS,PASS,grasp / Forbidden contact: arm / target
+5104,1,cup,multi,PASS,PASS,PASS
+5104,1,cup,single,PASS,PASS,PASS
+5105,1,bottle,multi,PASS,PASS,PASS
+5105,1,bottle,single,PASS,PASS,PASS
+5105,1,box,blocked,PASS,PASS,PASS
+5105,1,box,clear,PASS,PASS,PASS
+5105,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5105,1,box,multi,PASS,PASS,PASS
+5105,1,box,single,PASS,PASS,PASS
+5105,1,cup,multi,PASS,PASS,PASS
+5105,1,cup,single,PASS,PASS,PASS
+5106,1,bottle,multi,grasp / Forbidden contact: arm / target,PASS,grasp / Forbidden contact: arm / target
+5106,1,bottle,single,PASS,PASS,PASS
+5106,1,box,blocked,PASS,PASS,PASS
+5106,1,box,clear,PASS,PASS,PASS
+5106,1,box,control,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard,guard / No permitted action under the clearance guard
+5106,1,box,multi,PASS,PASS,PASS
+5106,1,box,single,PASS,PASS,PASS
+5106,1,cup,multi,PASS,PASS,PASS
+5106,1,cup,single,PASS,PASS,PASS

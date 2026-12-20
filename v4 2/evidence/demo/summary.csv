@@ -1,0 +1,3 @@
+policy,layout,n,successes,success_pct,first_pass,retries,recovered,push_started,push_verified,obstacle_contacts,table_contacts,arm_contacts,payload_contacts,rrt_connected,rrt_calls,rrt_executed,mean_success_xy_mm,mean_candidates,mean_seconds
+ml,multi,1,1,100.0,1,0,0,0,0,0,0,0,0,0,0,0,0.59,27,35.21
+ml,tasks,1,1,100.0,1,0,0,0,0,0,0,0,0,0,0,0,0.59,27,35.21
